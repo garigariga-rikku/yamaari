@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>山あり谷あり</title>
-<meta name="claude:search" content="スマホだけで遊べる、オリジナルの人生すごろく。ルーレットを回して、ふもとの町から雪の山頂まで登る。給料日の昇給、賭け金を決める1対1の勝負、同じマスでのはち合わせ、全員のチーム対決、10柱の守り神、一番乗りの旗、応援できる動物レース、丁半やチンチロなど8つの賭け、じゃまもできる29種類のカード、1人1つの特技がある。最後にお金と年表で順位が決まる。2人から8人。1台で回すか、同じリンクを開いてオンラインで遊ぶ。長さは4段階、演出の速さは3段階。">
+<meta name="claude:search" content="スマホだけで遊べる、オリジナルの人生すごろく。ルーレットを回して、ふもとの町から雪の山頂まで登る。給料日の昇給、じゃんけん、値札じゃんけん、おでこカード、トントン相撲など12種類から選ぶ1対1の勝負、同じマスでのはち合わせ、全員のチーム対決、10柱の守り神、一番乗りの旗、応援できる動物レース、丁半やチンチロなど8つの賭け、じゃまもできる29種類のカード、1人1つの特技がある。最後にお金と年表で順位が決まる。2人から8人。1台で回すか、同じリンクを開いてオンラインで遊ぶ。長さは4段階、演出の速さは3段階。">
 <meta name="description" content="スマホだけで遊べる、オリジナルの人生すごろく。2人から8人。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#15343b">
@@ -270,6 +270,60 @@ table.vote { width: 100%; border-collapse: collapse; font-weight: 900; } table.v
 .tb6 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 #title .ver { text-align: center; font-size: 13px; font-weight: 900; margin: -4px 0 -8px; }
 
+/* ==================== 版3.1 勝負 ==================== */
+.dus { display: none; } .hic { display: block; flex: none; } .hic svg { width: 100%; display: block; } .mir { display: block; transform: scaleX(-1); }
+.bk2 { width: auto !important; padding: 0 12px; font-size: 13px; min-height: 38px; } .opts.dg { gap: 7px; } .opts.dg .opt { min-height: 56px; padding: 5px 12px 5px 8px; } .opts.dg .opt b { font-size: 16px; line-height: 1.3; } .opts.dg .opt span:not(.hic) { font-size: 13px; line-height: 1.3; }
+.wn { padding: 6px 11px; border: 2px dashed var(--ink); border-radius: 12px; background: #fff6d6; font-size: 14px; font-weight: 700; line-height: 1.5; } .agn { text-align: center; color: var(--red); margin: -4px 0; }
+.dg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .dg3 span:not(.hic) { display: grid; justify-items: center; align-content: start; gap: 3px; padding: 8px 4px; border: 2px solid var(--ink); border-radius: 14px; background: #eef7fa; } .dg3 b { font-size: 12.5px; line-height: 1.25; text-align: center; }
+.hands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .hands > * { display: grid; justify-items: center; align-content: end; gap: 2px; padding: 9px 5px 8px; border: var(--line); border-radius: 18px; background: #ffe0a3; box-shadow: 0 4px 0 var(--ink); text-align: center; } .hands > :nth-child(2) { background: #bfe6f2; } .hands > :nth-child(3) { background: #ffc7d6; } .hands button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); } .hands svg { width: 100%; max-width: 86px; display: block; } .hands b { font-size: 16px; line-height: 1.3; }
+.hands.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hands.two svg { max-width: 104px; width: 104px; } .hands.sm > * { padding: 4px 3px 6px; box-shadow: none; border-width: 2px; border-radius: 13px; } .hands.sm svg { max-width: 46px; }
+.prc { display: inline-block; padding: 1px 8px; border: 2px solid var(--ink); border-radius: 5px 11px 11px 5px; background: #fff; color: var(--red); font-size: 15px; line-height: 1.5; white-space: nowrap; }
+.nc { display: grid; place-items: center; width: 44px; height: 58px; border: 3px solid var(--ink); border-radius: 9px; background: #fff; color: var(--ink); font-size: 27px; line-height: 1; } .nc.bk { padding-left: .2em; background: repeating-linear-gradient(45deg, #2b6fd6 0 7px, #4a86e0 7px 14px); color: #fff; }
+.hps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; } .hps > div { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; border: 2px solid var(--ink); border-radius: 16px; background: #eef7fa; } .hps p { font-size: 14px; font-weight: 900; } .hp { position: relative; width: 112px; } .hp svg { width: 100%; display: block; } .hp .nc { position: absolute; left: 50%; top: 0; margin-left: -22px; }
+.way4 { display: grid; grid-template-columns: repeat(3, 86px); grid-template-rows: repeat(3, auto); gap: 5px; justify-content: center; } .way4 button { display: grid; justify-items: center; align-content: center; min-height: 80px; padding: 5px 4px; border: var(--line); border-radius: 17px; background: #eef7fa; box-shadow: 0 4px 0 var(--ink); } .way4 button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: var(--sun); } .way4 svg { width: 48px; height: 48px; display: block; overflow: visible; } .way4 b { font-size: 14px; line-height: 1.3; } .way4 .w0 { grid-area: 1 / 2; } .way4 .w1 { grid-area: 2 / 3; } .way4 .w2 { grid-area: 3 / 2; } .way4 .w3 { grid-area: 2 / 1; }
+.cst { display: grid; place-items: center; margin: -6px 0; } .odai { padding: 12px 10px; border: var(--line); border-radius: 16px; background: #fff6d6; font-size: 24px; line-height: 1.4; text-align: center; }
+.jt { display: grid; grid-template-columns: 40px minmax(0, 1fr) repeat(3, 68px); align-items: center; gap: 6px; } .jt .ava { width: 40px; height: 42px; } .jt .nm { font-size: 14px; } .jt button { display: grid; justify-items: center; padding: 5px 2px 4px; border: 2.500px solid var(--ink); border-radius: 13px; background: #ffe0a3; box-shadow: 0 3px 0 var(--ink); font-size: 13px; line-height: 1.3; } .jt button svg { width: 40px; display: block; }
+
+/* 画面を半分ずつ使う(1台で人どうし)。1人のときは全体 */
+.hvs { flex: 1; display: flex; flex-direction: column; min-height: 100%; } .hv { flex: 1; display: grid; place-items: center; padding: 18px; background: var(--c); color: #fff; text-align: center; touch-action: none; transition: background .08s; } .hv + .hv { border-top: 6px solid var(--ink); } .hv.up > div { transform: rotate(180deg); } .hv .t1 { font-size: clamp(46px, 17vw, 78px); line-height: 1.25; -webkit-text-stroke: 9px var(--ink); paint-order: stroke; } .hv .t2 { font-size: 16px; font-weight: 900; } .hv .nm { display: block; font-size: 19px; } .hv.dn { filter: brightness(.72); } .hv .icx svg { width: 92px; height: 92px; margin: 0 auto 4px; display: block; } #stage.half.wt .hv { background: #33505a; } #stage.half.go .hv:not(.dn) { background: var(--red); }
+/* たたいて、かぶって */
+.hitr { flex: 1; min-height: 100%; display: grid; grid-template-rows: 1fr auto 1fr auto; background: #fff8df; touch-action: none; } .hitr .op, .hitr .me { display: grid; place-items: center; align-content: center; gap: 2px; background: var(--c); color: #fff; min-height: 0; overflow: hidden; padding: 8px; } .hitr .op { padding-top: calc(10px + var(--st)); } .hitr .h svg { height: min(21vh, 170px); display: block; } .hitr .op .h svg { transform: rotate(180deg); } .hitr .nm { font-size: 17px; -webkit-text-stroke: 5px var(--ink); paint-order: stroke; } .hitr .call { padding: 3px 0; border-block: var(--line); font-size: 36px; line-height: 1.4; text-align: center; color: var(--red); } .hitr .call.in { animation: pop .18s; }
+.hitr .bt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 12px calc(14px + var(--sb)); border-top: var(--line); background: #15343b; } .hitr .bt button { display: grid; justify-items: center; padding: 8px 4px 9px; border: var(--line); border-radius: 22px; background: #ffc7b8; text-align: center; line-height: 1.2; } .hitr .bt button:first-child { background: #bfe6f2; } .hitr .bt b { font-size: 25px; font-weight: 400; } .hitr .bt small { font-size: 13px; font-weight: 900; } .hitr .bt .on { background: var(--sun); } .pump .hitr .h { animation: pmp .34s infinite ease-in-out; } @keyframes pmp { 50% { transform: translateY(-14px); } }
+
+/* 舞台。ななめに2人の色で分ける */
+#stage.duel { background: var(--ink); overflow: hidden; } .arn { position: relative; flex: 1; min-height: 100%; overflow: hidden; color: var(--ink); } .arn .sd { position: absolute; inset: 0; background: repeating-conic-gradient(from 4deg at 18% 96%, rgba(255, 255, 255, .17) 0 5deg, transparent 5deg 14deg), var(--c); transition: filter .35s; } .arn .lo { clip-path: polygon(0 56.6%, 100% 42.6%, 100% 100%, 0 100%); } .arn .hi { clip-path: polygon(0 0, 100% 0, 100% 41.6%, 0 55.6%); background: repeating-conic-gradient(from 4deg at 82% 8%, rgba(255, 255, 255, .17) 0 5deg, transparent 5deg 14deg), var(--c); }
+.arn .who { display: block; position: absolute; z-index: 1; width: auto; height: 31%; } .arn .who svg { height: 100%; width: auto; display: block; overflow: visible; } .arn .lo .who { left: 12px; bottom: 5.5%; animation: inl calc(.45s * var(--k)) cubic-bezier(.2, 1.2, .4, 1) both; } .arn .hi .who { right: 12px; top: calc(56px + var(--st)); animation: inr calc(.45s * var(--k)) cubic-bezier(.2, 1.2, .4, 1) both; } .arn .hi .who > svg { transform: scaleX(-1); } @keyframes inl { from { transform: translateX(-120%); } } @keyframes inr { from { transform: translateX(120%); } }
+.arn .nm { position: absolute; z-index: 3; max-width: 44%; padding: 1px 11px; border: 2.500px solid var(--ink); border-radius: 10px; background: #fff; font-size: 15px; line-height: 1.6; } .arn .lo .nm { left: 10px; bottom: 1.6%; } .arn .hi .nm { right: 64px; top: calc(16px + var(--st)); }
+.arn .ttl { position: absolute; left: 10px; top: calc(12px + var(--st)); z-index: 4; display: grid; padding: 3px 12px 5px; border: 2.500px solid var(--ink); border-radius: 13px; background: #fff; line-height: 1.25; } .arn .ttl b { font-size: 13px; } .arn .ttl span { font-size: 20px; color: var(--red); } .arn .ttl .upp { animation: upp .6s; } @keyframes upp { 30% { transform: scale(1.5); } }
+.arn .th { position: absolute; z-index: 2; width: 42%; display: grid; justify-items: center; align-content: center; gap: 4px; } .arn .lo .th { right: 5%; bottom: 13%; height: 30%; } .arn .hi .th { left: 5%; top: calc(13% + 30px); height: 30%; } .arn .th.tpop > * { animation: thp calc(.24s * var(--k)) cubic-bezier(.2, 1.7, .5, 1); } @keyframes thp { from { transform: scale(.4); } }
+.arn .hd svg { width: min(100%, 23vh); display: block; margin: auto; } .arn .hi .hd > svg { rotate: 180deg; } .pump .arn .lo .th { animation: pml calc(.47s * var(--k)) infinite ease-in-out; } .pump .arn .hi .th { animation: pmh calc(.47s * var(--k)) infinite ease-in-out; } @keyframes pml { 50% { transform: translateY(30px) rotate(6deg); } } @keyframes pmh { 50% { transform: translateY(-30px) rotate(6deg); } } .arn .th .prc { font-size: 19px; }
+.arn .call { position: absolute; left: 0; right: 0; top: 49%; z-index: 5; transform: translateY(-50%) rotate(-7deg); text-align: center; font-size: 54px; line-height: 1.1; color: #fff; white-space: nowrap; -webkit-text-stroke: 13px var(--ink); paint-order: stroke; pointer-events: none; } .arn .call.in { animation: cal calc(.26s * var(--k)) cubic-bezier(.2, 1.7, .5, 1); } @keyframes cal { from { transform: translateY(-50%) rotate(-7deg) scale(1.9); opacity: 0; } }
+.arn .note { position: absolute; left: 50%; top: calc(49% + 46px); z-index: 5; width: max-content; max-width: 92%; padding: 4px 14px; transform: translateX(-50%); border: 2.500px solid var(--ink); border-radius: 13px; background: #fff; font-size: 15px; font-weight: 900; text-align: center; line-height: 1.45; opacity: 0; } .arn .note.on { opacity: 1; }
+.arn .mo { position: absolute; z-index: 6; font-size: clamp(25px, 8.4vw, 36px); line-height: 1.1; white-space: nowrap; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke; opacity: 0; } .arn .mo.on { opacity: 1; } .arn .mo span { display: inline-block; transform-origin: 100% 50%; } .arn .hi .mo span { transform-origin: 0 50%; } .arn .mo.pos { color: var(--sun); } .arn .mo.neg { color: #bfe0f2; } .arn .lo .mo { right: 5%; bottom: 4.5%; } .arn .hi .mo { left: 5%; top: calc(74px + var(--st)); }
+.arn .lose::after { content: ""; position: absolute; inset: 0; background: rgba(13, 27, 34, .58); animation: fdi .3s; } @keyframes fdi { from { opacity: 0; } } .arn .lose .who, .arn .lose .th { filter: grayscale(.85); } .arn .lose .th { z-index: 0; } .arn .lose .th.nmv { z-index: 2; filter: none; } .arn .lose .who > svg { animation: fal calc(.5s * var(--k)) cubic-bezier(.4, 0, .6, 1) forwards; transform-origin: 50% 88%; } .arn .hi.lose .who > svg { animation-name: falr; } @keyframes fal { to { transform: rotate(74deg) translateX(-14%); } } @keyframes falr { from { transform: scaleX(-1); } to { transform: scaleX(-1) rotate(74deg) translateX(-14%); } } .arn .win .who { animation: joy .5s infinite alternate cubic-bezier(.3, 0, .4, 1); } @keyframes joy { from { transform: translateY(0); } to { transform: translateY(-17px); } }
+.arn .dim { filter: brightness(.5); transition: none; } .arn .lit { filter: brightness(1.12) saturate(1.15); transition: none; }
+.coin { position: absolute; z-index: 7; width: 34px; height: 34px; margin: -17px; opacity: 0; } .coin.up { animation: cup calc(.75s * var(--k)) both cubic-bezier(.4, 0, .6, 1); } .coin.dn { animation: cdn calc(.75s * var(--k)) both cubic-bezier(.4, 0, .6, 1); } @keyframes cup { from { left: 26%; top: 80%; opacity: 0; } 15%, 85% { opacity: 1; } 50% { left: calc(50% + var(--j)); } to { left: 76%; top: 24%; opacity: 0; } } @keyframes cdn { from { left: 76%; top: 24%; opacity: 0; } 15%, 85% { opacity: 1; } 50% { left: calc(50% + var(--j)); } to { left: 26%; top: 80%; opacity: 0; } }
+/* 顔合わせ */
+.vsx { position: absolute; left: 50%; top: 49%; z-index: 6; width: min(86%, 350px); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; padding: 13px 14px 12px; border: var(--line); border-radius: 22px; background: #fff; text-align: center; animation: vsp calc(.4s * var(--k)) calc(.25s * var(--k)) cubic-bezier(.2, 1.5, .4, 1) both; } @keyframes vsp { from { transform: translate(-50%, -50%) scale(.2) rotate(-14deg); opacity: 0; } } .vsx .cap { padding: 0 12px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 900; line-height: 1.75; } .vsx .vt { display: flex; align-items: center; gap: 8px; } .vsx h3 { font-size: 25px; font-weight: 400; line-height: 1.2; } .vsx p { font-size: 14px; font-weight: 700; line-height: 1.5; } .vsx .pt { font-size: 17px; font-weight: 400; } .vsx .pt span { font-size: 27px; color: var(--red); } .vsx .hands { width: 100%; } .vs .arn > .ttl { display: none; }
+/* 種類ごとの小道具 */
+.arn .nm1 .nc { width: 96px; height: 128px; border-width: 4px; border-radius: 17px; font-size: 68px; } .arn .pl2 { padding: 6px 14px; border: var(--line); border-radius: 15px; background: #fff; font-size: clamp(22px, 7vw, 29px); line-height: 1.35; white-space: nowrap; } .arn .pl2.r { background: #ffb3a0; } .arn .pl2.g { background: #b9e6c8; } .arn .pl2.b { background: #b7c4d8; } .arn .pl2.u { background: repeating-linear-gradient(45deg, #c97b3d 0 9px, #d98d50 9px 18px); color: #fff; padding: 6px 34px; }
+.arn .fst { grid-auto-flow: column; gap: 0; width: 54%; } .arn .fst > span { position: relative; display: block; width: min(31vw, 124px); margin: 0 -7px; } .arn .fst svg { width: 100%; display: block; } .arn .fst b { position: absolute; left: 50%; bottom: -4px; margin-left: -14px; width: 28px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font-size: 14px; line-height: 24px; text-align: center; } .arn .fst .mir b { transform: scaleX(-1); } .arn .fst i { position: absolute; left: 50%; top: 40%; width: 52px; margin-left: -23px; } .arn .hi .fst { left: 3%; }
+.arn .hd0 { width: 44%; } .arn .yb, .arn .fc { width: min(82%, 17vh); margin: auto; } .arn .yb svg, .arn .fc svg { width: 100%; display: block; overflow: visible; } .wob .arn .yb { animation: wbl .22s infinite; } @keyframes wbl { 25% { transform: rotate(-38deg); } 75% { transform: rotate(38deg); } } .arn .fce .who { display: none; } .arn .hi .bgf { left: 22%; top: calc(10% + 26px + var(--st)); width: 56%; height: 34%; } .arn .lo .bgf { right: 22%; bottom: 7%; width: 56%; height: 36%; } .arn .bgf .fc { width: min(74%, 21vh); } .arn .lose .bgf .fc { transform: rotate(80deg); transition: transform .45s; } .arn .ar { position: absolute; left: 50%; top: 50%; width: 40px; margin: -24px -20px; font-size: 36px; line-height: 48px; font-style: normal; text-align: center; color: var(--sun); -webkit-text-stroke: 9px var(--ink); paint-order: stroke; transform: rotate(var(--r)) translateY(calc(-1 * min(30vw, 15.5vh))); animation: arp .3s infinite alternate !important; } @keyframes arp { to { transform: rotate(var(--r)) translateY(calc(-1 * min(33vw, 17vh))); } }
+.arn .hw { position: relative; height: 100%; } .arn .hw svg { height: 100%; width: auto; display: block; } .arn .hi .hw > svg { transform: scaleX(-1); } .hdc .arn .hi .who { top: calc(84px + var(--st)); } .arn .hw .nc { position: absolute; left: 50%; top: 2%; width: 54px; height: 72px; margin-left: -25px; font-size: 38px; }
+.arn .tm { font-size: clamp(23px, 7.4vw, 33px); line-height: 1.25; white-space: nowrap; color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke; } .arn .tm.dn { color: var(--sun); animation: dnn .25s; } .arn .th small { padding: 0 10px; border-radius: 9px; background: #fff; border: 2px solid var(--ink); font-size: 14px; font-weight: 900; }
+.arn .tl svg { width: min(100px, 14vh); height: auto; display: block; } .pok .arn .hm { animation: pok .3s; } @keyframes pok { 40% { transform: rotate(-48deg) scale(1.35); } } .grd .arn .tl:not(.hm) { animation: upp .4s; }
+.arn .mw { position: relative; width: min(100%, 24vh); } .arn .mw svg:last-child { width: 100%; display: block; } .arn .mw .pin { position: absolute; left: 50%; top: -9px; z-index: 2; width: 24px; height: 29px; margin-left: -12px; } .arn .no { position: absolute; inset: 0; display: grid; place-items: center; font-size: 78px; font-weight: 400; line-height: 1; color: #fff; -webkit-text-stroke: 13px var(--ink); paint-order: stroke; }
+.arn .box { position: absolute; left: 50%; top: 49%; z-index: 4; transform: translate(-50%, -50%); } .arn .box svg { filter: drop-shadow(0 0 0 #fff); display: block; } .arn .hi .spl { top: calc(7% + 24px + var(--st)); height: 22%; } .arn .box { transition: top .3s; } .arn .box.op, .arn .box.ng { top: 35%; } .arn .box.op { animation: bxo .4s; } @keyframes bxo { 50% { transform: translate(-50%, -62%) scale(1.25); } } .arn .box.ng { animation: shake .12s 6 alternate; opacity: .5; }
+/* 相撲 */
+.arn .ring { position: absolute; left: 50%; top: 49%; z-index: 3; width: min(74%, 300px); height: min(42vw, 171px); transform: translate(-50%, -50%); } .ring .dh { position: absolute; inset: 0; border: 9px double #8a5a2b; border-radius: 50%; background: #f3dfb0; box-shadow: 0 0 0 3px var(--ink), 0 9px 0 3px #b98d4f, 0 9px 0 6px var(--ink); } .ring .rks { position: absolute; bottom: 30%; width: 32%; transition: transform .14s linear; } .ring .rks svg { width: 100%; display: block; overflow: visible; } .ring .r0 { right: 20%; transform: translate(calc(var(--x, 0) * 46%), 0); } .ring .r0 svg { transform: scaleX(-1) rotate(9deg); } .ring .r1 { left: 20%; transform: translate(calc(var(--x, 0) * 46%), 0); } .ring .r1 svg { transform: rotate(9deg); } .ring .rks.b svg { animation: bmp .1s; } @keyframes bmp { 50% { translate: 0 -7px; } }
+#stage.run .arn { touch-action: none; } #stage.run .arn .mo { opacity: 1; font-size: 62px; color: #fff; } #stage.run .arn .who { display: none; } #stage.run .arn .lo .mo { right: 0; left: 0; text-align: center; bottom: 13%; } #stage.run .arn .hi .mo { left: 0; right: 0; text-align: center; top: calc(78px + var(--st)); } #stage.run .arn .call { top: 27%; font-size: 44px; } #stage.run .arn .note { top: auto; bottom: 14%; } #stage.run.two .arn .hi .mo { transform: rotate(180deg); } #stage.run.two .arn .hi .nm { transform: rotate(180deg); }
+.arn .tb { position: absolute; left: 12px; right: 12px; bottom: 11px; z-index: 5; height: 13px; border: 2.500px solid var(--ink); border-radius: 9px; background: #fff; overflow: hidden; } .arn .tb i { display: block; height: 100%; background: var(--sun); } #stage.run .arn .lo .nm { bottom: 34px; }
+.sm.duel .arn .who { display: none; } .sm.duel .arn .ring { width: min(72%, 290px); height: min(41vw, 166px); } .sm.duel .arn .call { top: 28%; } .sm.duel .arn .note { top: calc(49% + min(23vw, 92px)); } .sm.duel .arn .th { width: 60%; height: 12%; } .sm.duel .arn .hi .th { left: 20%; top: 11%; } .sm.duel .arn .lo .th { right: 20%; bottom: 11%; } .sm.duel .arn .tm { font-size: 44px; } .psh .arn .ring { animation: rsh .09s infinite alternate; } @keyframes rsh { from { translate: -3px 0; } to { translate: 3px 1px; } } .ring.olo .r0 { transform: translate(190%, -140%) rotate(150deg); transition: transform .55s cubic-bezier(.3, 0, .8, .6); } .ring.ohi .r1 { transform: translate(-190%, 60%) rotate(-150deg); transition: transform .55s cubic-bezier(.3, 0, .8, .6); } .ring.olo .r1, .ring.ohi .r0 { transform: translate(0, 0) scale(1.12); }
+/* 決着のルーレット */
+.lw { position: absolute; left: 50%; top: 49%; z-index: 4; width: min(80%, 330px, 46vh); transform: translate(-50%, -50%); animation: lwi .4s cubic-bezier(.2, 1.4, .4, 1); } @keyframes lwi { from { transform: translate(-50%, -50%) scale(.1) rotate(-200deg); } } .lw svg { display: block; width: 100%; } .lw .pin, .twh .pin { position: absolute; left: 50%; top: -17px; z-index: 2; width: 40px; height: 48px; margin-left: -20px; transform-origin: 50% 20%; } .lw.stp, .twh.stp > svg:last-child { filter: drop-shadow(0 0 14px #fff); } .twh { position: relative; width: min(56vw, 210px, 30vh); margin: 14px auto 4px; } .twh > svg:last-child { display: block; width: 100%; }
+@media (max-width: 350px) { .fh { gap: 5px; padding: 6px 7px; } .fh .ava { width: 26px; height: 28px; } .fh .nm { font-size: 14px; } .fh .dela { font-size: 15px; } .hands.sm .prc { font-size: 12px; padding: 0 4px; } }
+@media (max-height: 640px) { .ow2 { display: none !important; } .opts.dg .opt { min-height: 50px; padding: 3px 12px 3px 8px; } .way4 { grid-template-columns: repeat(3, 78px); gap: 3px; } .way4 button { min-height: 62px; padding: 2px; } .way4 svg { width: 36px; height: 36px; } .arn .nm1 .nc { width: 78px; height: 102px; font-size: 54px; } .arn .fst > span { width: 92px; } .arn .no { font-size: 60px; } .vsx { gap: 4px; padding: 10px 12px; } .vsx p { font-size: 13px; } .vsx h3 { font-size: 22px; } .arn .hw .nc { width: 44px; height: 58px; margin-left: -20px; font-size: 30px; } #stage.run .arn .mo { font-size: 48px; } .arn .box svg { width: 100px; height: 100px; } .hitr .h svg { height: 17vh; } .hitr .bt svg { width: 44px; height: 44px; } }
+
 </style>
 </head>
 <body>
@@ -326,7 +380,7 @@ D.nodes = {
   item: { t: '拾い物', d: '値打ちのわからない物を拾う。1回だけ使うか、山頂まで取っておいて鑑定する。' },
   card: { t: 'カード', d: '自分の番に使えるカードを1枚もらう。' },
   shop: { t: '売店', d: '通り過ぎるときに、カードを1枚買える。ぴったり止まると、1枚ただでもらえる。' },
-  duel: { t: '勝負', d: '相手と賭け金を決めて勝負する。4人以上なら、全員のチーム対決にもできる。' },
+  duel: { t: '勝負', d: '相手と、勝負のしかたと、賭け金を決めて戦う。4人以上なら、全員のチーム対決にもできる。' },
   god: { t: 'ほこら', d: '山の守り神が1柱やってきて、何番か力を貸してくれる。' },
   tease: { t: '横取り', d: 'だれか1人を選んで、ちょっかいを出す。' },
   talk: { t: 'お題', d: 'お題に答える。みんなの拍手が賞金になる。' },
@@ -865,6 +919,10 @@ D.talk = [
 D.kids = ['医者', '宇宙飛行士', 'パン職人', '売れないバンドマン', 'ゲームの作り手', '漁師', '動画の編集者', '旅の写真家', 'ロボットの技術者', '山小屋の主人',
   '人気の落語家', '発明家', 'サッカー選手', '猫カフェの店長', '町の本屋', '新幹線の運転士', '時計職人', 'なぞの富豪', '気象予報士', '世界一周中'];
 
+/* ---- 1台を囲んでいるときの勝負のお題。早口言葉と、古今東西 ---- */
+D.kuchi = ['生麦 生米 生卵', '隣の客は よく柿食う客だ', '赤巻紙 青巻紙 黄巻紙', '東京特許許可局', '坊主が屏風に 上手に坊主の絵をかいた', 'かえるぴょこぴょこ 三ぴょこぴょこ', 'すももも桃も 桃のうち', '老若男女', 'バスガス爆発', '新春シャンソンショー'];
+D.koko = ['都道府県', 'コンビニで買える物', '麺の料理', '山にある物', '赤い物', '漢字1文字の動物', '駅の名前', '冬に食べたい物', '旅行に持っていく物', '丸い物', '魚の名前', 'おにぎりの具', '学校にある物', 'アイスの味', '野菜の名前', '乗り物'];
+
 /* ---- 最後の特別賞 [名前, 理由, 賞金, 数え方] 数え方は engine.js の AWARD ---- */
 D.awards = [
   ['ど根性賞', '雨の日の出費が、いちばん多かった', 1000, 'bad'], ['太っ腹賞', 'ほかの人に、いちばん多く払った', 800, 'give'],
@@ -901,7 +959,7 @@ if (typeof module !== 'undefined') module.exports = D;
 if (typeof require !== 'undefined' && typeof D === 'undefined') globalThis.D = require('./data.js');
 
 const E = (() => {
-  const VER = 3;                                                     // 状態の形の番号。形を変えたら1ふやす(古い版の「続き」を読まないため)
+  const VER = 4;                                                     // 状態の形の番号。形を変えたら1ふやす(古い版の「続き」を読まないため)
   const HAND = 5;                                                    // 持てるカードの枚数
   const RESTS = { s: 2, m: 2, l: 2, x: 4 };                          // 1ゲームで休める回数
   const FLAG = 120, TOLL = 200;                                      // 一番乗りの賞金と、あとから来た全員が払う通行料の合計(区間の倍率をかける)
@@ -1247,12 +1305,33 @@ const E = (() => {
   }
   const humans = S => S.ps.filter(P => !P.cpu).length;
   const stake = (S, p) => [100, 250, 400, 600, 800][node(S, p).st];
+  /* ---------- 勝負 ----------
+     DU  それぞれのスマホ(かCPU)で手を選ぶ勝負
+     DR  1台を囲んでいる人どうしの勝負。前の8つ(REAL)は、実際にやって、勝った人を押す
+     いどむ人は、そのつど出てくる3つの中から選ぶ。山札から引くので、全部出るまで同じものは出ない */
+  const DU = ['rps', 'tag', 'hand', 'gap', 'hoi', 'head', 'split', 'tap', 'hit', 'sumo', 'stop', 'num'];
+  const DR = ['jan', 'jtag', 'jhoi', 'yubi', 'nira', 'ude', 'kuchi', 'koko', 'tap', 'sumo', 'stop', 'num'], REAL = DR.slice(0, 8);
+  const DECK = [...DU, 'tag'];                                       // 引く山札。値札じゃんけんだけ、2倍出やすい
   const DUEL = [.5, 1, 2, 4];                                        // 賭け金の段階(少し、ふつう、大きく、特大)
+  const TAG = [.5, 1, 2], HOI = 3, AIKO = 3;                         // 値札じゃんけんの倍率  あっち向いてホイで当てたときの倍率  引き分けがこの回数続いたら、決着のルーレット
+  function three(S, pre, l, no) { const o = []; for (let i = 0; o.length < 3 && i < 80; i++) { const g = l[draw(S, pre, l.length)]; if (!o.includes(g) && !no.includes(g)) o.push(g); } return o; }
   function openDuel(S, p, fr, o) {                                   // fr=1 いどんだ人は、負けても払わない  o=同じマスにいた人(はち合わせ)
-    const g = one(S, S.gm === 'one' ? ['num', 'real', 'real'] : ['num', 'rps', 'rps', 'tap', 'gap', 'hand', 'hand']);
-    S.step = { k: 'duel', p, g, s: stake(S, p), o: o || others(S, p), fr: fr || 0, mt: o ? 1 : 0 };
+    const l = o || others(S, p); S.step = { k: 'duel', p, gs: three(S, 'D', DECK, fr ? ['split', 'hoi'] : []), s: stake(S, p), o: l, fr: fr || 0, mt: o ? 1 : 0 };
+    if (S.gm !== 'net' && !S.ps[p].cpu && l.some(q => !S.ps[q].cpu)) S.step.gr = three(S, 'R', DR, []);
   }
-  const bets = (S, p, q) => { const st = S.step, m = Math.max(st.s, Math.min(S.ps[p].m, S.ps[q].m)); return DUEL.map((x, i) => [['少し', 'ふつう', '大きく', '特大'][i], r10(st.s * x), st.s * x > m || (st.fr && i !== 1) ? 1 : 0]); };      // どちらかの所持金をこえる賭けはできない(「ふつう」までは、いつでもできる)
+  const dlist = (S, q) => (S.step.gr && !S.ps[q].cpu ? S.step.gr : S.step.gs);                          // 相手が q のとき、選べる勝負
+  const roof = (g, P, Q) => g === 'hoi' ? Math.min(P.m, Q.m / HOI) : g === 'tag' || g === 'jtag' ? Math.min(P.m, Q.m) / TAG[2] : Math.min(P.m, Q.m);      // 負けても払える、いちばん大きい賭け金
+  const bets = (S, p, q, g) => { const st = S.step, m = Math.max(st.s, roof(g, S.ps[p], S.ps[q])); return DUEL.map((x, i) => [['少し', 'ふつう', '大きく', '特大'][i], r10(st.s * x), st.s * x > m || ((st.fr || g === 'split') && i !== 1) ? 1 : 0]); };      // どちらかの所持金をこえる賭けはできない(「ふつう」までは、いつでもできる)
+  function lay(S, F) {                                               // 勝負1回分の支度。引き分けのあとも、ここを通る
+    const g = F.g; F.w = 1500 + ri(S, 2500);                         // w: 「赤くなる」までの時間
+    if ((g === 'tag' || g === 'jtag') && !F.v) F.v = shuffle(S, TAG.slice());      // v[手]=賞金の倍率(0グー 1チョキ 2パー)
+    if (g === 'head') F.c = shuffle(S, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 2);      // c: 2人のカード
+    if (g === 'stop' && !F.T) F.T = 5 + ri(S, 5);                    // T: 当てる秒数
+    if (g === 'hit') { F.h = []; let z; do { z = [ri(S, 3), ri(S, 3)]; F.h.push(z); } while (z[0] === z[1] && F.h.length < 4); if (z[0] === z[1]) z[1] = (z[0] + 1 + ri(S, 2)) % 3; }      // h: スマホが出す手。あいこが何回か続くこともある
+    if (g === 'kuchi') F.e = draw(S, 'H', D.kuchi.length); if (g === 'koko') F.e = draw(S, 'K', D.koko.length);
+    return F;
+  }
+  function begin2(S, F) { S.step = F; if (F.g === 'num') fight(S, F, {}); }      // ルーレット対決は、選ぶことがないので、すぐに回す
   const TEAM = ['trps', 'tug', 'ttap'];
   function openTeam(S, by, b) {                                      // チーム対決。お金持ちが片方にかたよらないように分ける
     const n = S.ps.length, tm = Array(n).fill(0), one1 = S.gm === 'one', l = S.ps.map((_, i) => i).sort((x, y) => (one1 ? S.ps[x].cpu - S.ps[y].cpu : 0) || S.ps[y].m - S.ps[x].m), f = ri(S, 2);
@@ -1442,7 +1521,14 @@ const E = (() => {
     if (st.k === 'cross') { const v = st.c[p] || 130; return v < st.T ? v : 0; }
     if (st.k === 'cheer') return st.c[p] || 0;
     if (st.k === 'clap') return 1 + ri(S, 3);
-    if (st.k === 'fight') return st.g === 'rps' ? ri(S, 3) : st.g === 'gap' ? 1 + ri(S, 5) : st.g === 'tap' ? 280 + ri(S, 320) : st.g === 'hand' || st.g === 'real' ? ri(S, 2) : 0;
+    if (st.k === 'fight') {
+      const g = st.g, i = p === st.p ? 0 : 1; if (g === 'rps') return ri(S, 3); if (g === 'jtag') return i || ri(S, 2) ? 1 + ri(S, 3) : 0; if (g === 'gap') return 1 + ri(S, 5); if (g === 'hoi') return ri(S, 4); if (g === 'tap') return 280 + ri(S, 320);
+      if (g === 'tag') { const v = st.v, n = ri(S, 1000) / 1000 * (v[0] + v[1] + v[2]); return n < v[1] ? 0 : n < v[1] + v[2] ? 1 : 2; }      // 読まれにくい混ぜ方。高い手ほど、出しにくい
+      if (g === 'head') return ri(S, 100) < [0, 100, 100, 100, 100, 95, 90, 75, 45, 30, 20][st.c[1 - i]] ? 1 : 0;      // 見えるのは相手のカードだけ
+      if (g === 'hit') { const z = st.h[st.h.length - 1], win = (z[i] + 1) % 3 === z[1 - i]; return ri(S, 12) ? (win ? 0 : 10000) + 520 + ri(S, 560) : 90000; }
+      if (g === 'sumo') return 36 + ri(S, 20); if (g === 'stop') return st.T * 1000 + (ri(S, 2) ? 1 : -1) * (80 + ri(S, 900));
+      return ri(S, 2);
+    }
     if (st.g === 'tug') return 34 + ri(S, 22);
     if (st.g === 'trps') return ri(S, 3);
     if (st.g === 'ttap') return 280 + ri(S, 380);
@@ -1549,24 +1635,43 @@ const E = (() => {
     const ds = [], win = []; need.forEach(p => { const v = Math.min(1000, a[p]), ok = v >= 100 && v < st.T; a[p] = ok ? v : 0; if (ok) win.push(p); gain(S, ds, p, ok ? Math.max(10, st.j[p] * (v / 100 - 1)) : -st.j[p]); });
     fx(S, { k: 'cross', st, a, ds, win }); after(S, st);
   }
+  /* 1対1の勝負の決着。A,B=2人の答え  m=賞金の倍率
+     スマホで計った答えの形  tap,stop:ミリ秒  sumo:回数  hit:「たたく」はミリ秒、「かぶる」は10000+ミリ秒、お手つきは90000 */
   function fight(S, st, a) {
-    const { p, q, g } = st, oni = [p, q].find(i => S.ps[i].god === 'oni'); let A = a[p], B = a[q], w = null, on = 0;
+    const { p, q, g } = st, P = S.ps[p], Q = S.ps[q], ds = [], oni = [p, q].find(i => S.ps[i].god === 'oni'), mod = (v, n) => (((v | 0) % n) + n) % n, cut = v => Math.max(0, Math.min(140, v | 0)); let A = a[p], B = a[q], w = null, m = 1, on = 0;
+    if (REAL.includes(g)) { w = A ? p : q; if (g === 'jtag') m = st.v[mod((A || B || 1) - 1, 3)]; }      // jtag は、勝った手+1 が入っている
     if (g === 'num') { do { A = ri(S, 10) + 1; B = ri(S, 10) + 1; } while (A === B); w = A > B ? p : q; }
-    if (g === 'rps') { A = ((A % 3) + 3) % 3; B = ((B % 3) + 3) % 3; if (A !== B) w = (A + 1) % 3 === B ? p : q; }      // 0グー 1チョキ 2パー
+    if (g === 'rps' || g === 'tag') { A = mod(A, 3); B = mod(B, 3); if (A !== B) w = (A + 1) % 3 === B ? p : q; if (g === 'tag') m = st.v[w === q ? B : A]; }      // 0グー 1チョキ 2パー
     if (g === 'gap') { A = Math.max(1, Math.min(5, A)); B = Math.max(1, Math.min(5, B)); if (A !== B) { const hi = A > B ? p : q, lo = A > B ? q : p; w = Math.abs(A - B) === 1 ? lo : hi; } }
-    if (g === 'tap') { if (A !== B) w = A < B ? p : q; }
     if (g === 'hand') { A = A ? 1 : 0; B = B ? 1 : 0; w = A === B ? q : p; }      // かくした手と、当てた手
-    if (g === 'real') { w = A ? p : q; A = w === p ? 1 : 0; B = 1 - A; }          // 実際にじゃんけんをして、勝った人を押したとき
-    const ds = [];
+    if (g === 'hoi') { A = mod(A, 4); B = mod(B, 4); w = A === B ? p : q; m = A === B ? HOI : 1; }      // 0上 1右 2下 3左
+    if (g === 'head') { A = A ? 1 : 0; B = B ? 1 : 0; if (A && B) w = st.c[0] > st.c[1] ? p : q; else if (A || B) { w = A ? p : q; m = .5; } }      // 1勝負 0降りる
+    if (g === 'tap' && A !== B) w = A < B ? p : q;
+    if (g === 'sumo') { A = cut(A); B = cut(B); if (A !== B) w = A > B ? p : q; }
+    if (g === 'stop') { const d = v => Math.abs(v - st.T * 1000); if (d(A) !== d(B)) w = d(A) < d(B) ? p : q; }
+    if (g === 'hit') { const z = st.h[st.h.length - 1], W = (z[0] + 1) % 3 === z[1], t = (v, win) => { const x = win ? v : v - 10000; return x > 0 && x < 5000 ? x : 1e9; }, x = t(A, W), y = t(B, !W); if (x !== y) w = x < y ? p : q; }
+    if (g === 'split') return split(S, st, A ? 1 : 0, B ? 1 : 0);
     if (w === null && oni !== undefined) { w = oni; on = 1; }
-    if (w === null) {                                                // 引き分け。2回続いたらルーレットで決める
-      fx(S, { k: 'fight', st, A, B, w: -1, ds });
-      const n = (st.n || 0) + 1; S.step = { ...st, n, g: n >= 2 ? 'num' : g, w: 1500 + ri(S, 2500) }; return;
+    let last = 0;
+    if (w === null) {                                                // 引き分け。賭け金を上げて、もう1回
+      const n = (st.n || 0) + 1, up = r10(st.s + st.b / 2), s = !st.fr && n < AIKO && up <= roof(g, P, Q) ? up : st.s; fx(S, { k: 'fight', st, A, B, w: -1, ds: [], n, s, end: n < AIKO ? 0 : 1 });
+      if (n < AIKO) { S.step = lay(S, { ...st, n, s }); return; }
+      last = 1 + ri(S, 10); w = last % 2 ? p : q; m = 1;             // 3回続いたら、2人の色の輪を回して決める。奇数が p
     }
-    const l = w === p ? q : p; if (!(st.fr && l === p)) give(S, ds, l, w, st.s); if (ab(S.ps[w]) === 'game') pay(S, ds, w, st.s); if (w === oni) pay(S, ds, w, st.s);
-    S.ps[w].st.win++;
+    const l = w === p ? q : p, d = r10(st.s * m); if (!(st.fr && l === p)) give(S, ds, l, w, d); extra(S, ds, p, q, w, d); S.ps[w].st.win++;
+    if (last) fx(S, { k: 'last', st, c: last, w, d, ds }); else fx(S, { k: 'fight', st, A, B, w, m, d, ds, on, oni: w === oni ? 1 : 0 });
+    const got = i => (ds.find(e => e[0] === i) || [0, 0])[1]; log(S, w, 'd' + l, got(w)); log(S, l, 'l' + w, got(l)); next(S);
+  }
+  function extra(S, ds, p, q, w, d) {                                // 勝った人の力と、弁護士の相談料
+    if (w >= 0 && ab(S.ps[w]) === 'game') pay(S, ds, w, d); if (w >= 0 && S.ps[w].god === 'oni') pay(S, ds, w, d);
     S.ps.forEach((P, i) => { if (i !== p && i !== q && ab(P) === 'law') pay(S, ds, i, 100); });
-    fx(S, { k: 'fight', st, A, B, w, ds, on, oni: w === oni ? 1 : 0 }); const got = p => (ds.find(e => e[0] === p) || [0, 0])[1]; log(S, w, 'd' + l, got(w)); log(S, l, 'l' + w, got(l)); next(S);
+  }
+  /* 宝箱の山分け。0:山分け 1:ひとり占め。お金は、相手からではなく、宝箱から出る */
+  function split(S, st, A, B) {
+    const { p, q, s } = st, ds = []; let w = -2;
+    if (A !== B) { w = A ? p : q; pay(S, ds, w, s * 2); S.ps[w].st.win++; } else [p, q].forEach(i => pay(S, ds, i, A ? -s : s));
+    extra(S, ds, p, q, w, s); fx(S, { k: 'fight', st, A, B, w, m: 1, d: s, ds }); const got = i => (ds.find(e => e[0] === i) || [0, 0])[1];
+    if (w >= 0) { const l = w === p ? q : p; log(S, w, 'd' + l, got(w)); log(S, l, 'l' + w, 0); } else { log(S, p, (A ? 'v' : 'n') + q, got(p)); log(S, q, (A ? 'v' : 'n') + p, got(q)); } next(S);
   }
 
   /* ---------- 最後の精算 ---------- */
@@ -1751,14 +1856,13 @@ const E = (() => {
         fx(S, { k: 'tease', p, q, e: st.e, ds, ex }); if (st.e === 'back') goBack(S, q, 3);
         next(S); break;
       }
-      case 'duel': {                                                 // x=相手 a.s=賭け金の段階。x=-2 なら、全員のチーム対決
+      case 'duel': {                                                 // x=相手 a.g=勝負の種類 a.s=賭け金の段階。x=-2 なら、全員のチーム対決
         if (x === -2 && S.ps.length >= 4 && !st.mt) { const lv = Math.max(0, Math.min(2, a.s | 0)); openTeam(S, p, r10(st.s * DUEL[lv])); fx(S, { k: 'call', p, st: S.step }); break; }
-        const q = st.o.includes(x) ? x : one(S, st.o), l = bets(S, p, q); let i = Math.max(0, Math.min(3, a.s === undefined ? 1 : a.s | 0)); while (i > 0 && l[i][2]) i--; if (st.fr) i = 1;
-        let g = st.g; if (g === 'real' && (P.cpu || S.ps[q].cpu)) g = 'num';
-        const F = { k: 'fight', p, q, g, s: l[i][1], fr: st.fr || 0, w: 1500 + ri(S, 2500) }; fx(S, { k: 'vs', st: F, mt: st.mt });
-        S.step = !st.fr && F.s * 2 <= Math.min(P.m, S.ps[q].m) ? { k: 'raise', p: q, f: F } : F; break;      // 払えるなら、受ける人が「倍にする」を選べる
+        const q = st.o.includes(x) ? x : one(S, st.o), gl = dlist(S, q), g = gl.includes(a.g) ? a.g : gl[0], l = bets(S, p, q, g); let i = Math.max(0, Math.min(3, a.s === undefined ? 1 : a.s | 0)); while (i > 0 && l[i][2]) i--; if (st.fr || g === 'split') i = 1;
+        const F = lay(S, { k: 'fight', p, q, g, s: l[i][1], b: l[i][1], fr: st.fr || 0, n: 0 }); fx(S, { k: 'vs', st: F, mt: st.mt });
+        if (!st.fr && g !== 'split' && F.s * 2 <= roof(g, P, S.ps[q])) S.step = { k: 'raise', p: q, f: F }; else begin2(S, F); break;      // 払えるなら、受ける人が「倍にする」を選べる
       }
-      case 'raise': { const F = { ...st.f }; if (x === 1) F.s *= 2; fx(S, { k: 'raise', p, q: F.p, x: x === 1 ? 1 : 0, s: F.s }); S.step = F; break; }
+      case 'raise': { const F = { ...st.f }; if (x === 1) { F.s *= 2; F.b = F.s; } fx(S, { k: 'raise', p, q: F.p, x: x === 1 ? 1 : 0, s: F.s }); begin2(S, F); break; }
       case 'peak': {                                                 // 山頂に着いた人の番
         const q = a.q, live = others(S, p).filter(i => !S.ps[i].goal); if (x === 3 && !P.gb && canBet(S, p)) { P.gb = 1; openCasino(S, p); break; }
         if (x === 1 && live.includes(q)) { S.ps[q].boost = 3; pay(S, ds, p, 100); pay(S, ds, q, 100); fx(S, { k: 'peak', p, x, q, ds }); }
@@ -1805,7 +1909,7 @@ const E = (() => {
       case 'home': { const ok = st.o.map((h, i) => i).filter(i => P.m - D.homes[st.o[i]].p >= 0); return { k: 'choose', x: ok.length && r(5) ? ok[r(ok.length)] : -1, e }; }
       case 'pick': return { k: 'choose', x: r(D.pick[st.e[0]][st.e[1]].o.length), e };
       case 'tease': return { k: 'choose', x: rich(st.o), e };
-      case 'duel': return { k: 'choose', x: !st.mt && S.ps.length >= 4 && r(4) === 0 ? -2 : st.o[r(st.o.length)], s: plain ? 0 : r(3), e };
+      case 'duel': { const x = !st.mt && !st.fr && S.ps.length >= 4 && r(4) === 0 ? -2 : st.o[r(st.o.length)], l = x < 0 ? st.gs : dlist(S, x); return { k: 'choose', x, g: l[r(l.length)], s: plain ? 0 : r(3), e }; }
       case 'talk': return { k: 'done', x: 1 + r(3), e };
       case 'peak': { const live = others(S, p).filter(q => !S.ps[q].goal); const x = plain ? 0 : r(5) === 0 && !P.gb && canBet(S, p) ? 3 : live.length ? r(3) : 0; return { k: 'choose', x, q: live[r(live.length)], e }; }
     }
@@ -1819,6 +1923,13 @@ const E = (() => {
     if (a.g === 'skill' && D.skills[a.x]) { P.sk = a.x; P.cd = 0; S.step.sk = 0; }
     if (a.g === 'item') P.items.push(a.x | 0);
     if (a.g === 'god' && D.gods[a.x]) bless(S, p, a.x);
+    if (a.g === 'last') {                                            // 3回続けて引き分けたことにして、決着のルーレットを見せる
+      const q = others(S, p)[0]; S.hold = S.step; fight(S, lay(S, { k: 'fight', p, q, g: 'rps', s: stake(S, p), b: stake(S, p), fr: 0, n: AIKO - 1 }), { [p]: 0, [q]: 0 });
+    }
+    if (a.g === 'duel') {                                            // 種類を決めて、勝負を始める。スマホで手をかくす勝負は、相手がCPUのときだけ
+      const cpu = others(S, p).filter(q => S.ps[q].cpu), hum = others(S, p).filter(q => !S.ps[q].cpu), o = REAL.includes(a.x) ? hum : S.gm !== 'net' && DR.includes(a.x) ? cpu.concat(hum) : cpu; if (!o.length) return;
+      [p, ...o].forEach(i => { S.ps[i].m = Math.max(S.ps[i].m, 1200); }); S.hold = S.step; S.step = { k: 'duel', p, gs: [a.x], gr: [a.x], s: stake(S, p), o, fr: 0, mt: 2 };
+    }
     if (a.g === 'cas') { S.hold = S.step; if (P.m < 500) P.m = 3000; S.step = { k: 'casino', p, gx: 0, o: [a.x] }; }
     if (a.g === 'grp') { S.hold = S.step; if (TEAM.includes(a.x)) { S.tn = TEAM.indexOf(a.x); openTeam(S, p); } else S.step = { k: 'group', g: a.x, f: 1, cas: 1, by: p, o: shuffle(S, [0, 1, 2, 3, 4]) }; }
     if (a.g === 'go') {                                              // その種類の、次のマスへ飛ぶ。先になければ、もどって探す
@@ -1855,6 +1966,8 @@ const E = (() => {
     if (c === 't') return ['お題に答える', '拍手をもらった。', 'prize'];
     if (c === 'd') return [nm(r) + 'に勝つ', '勝負に勝った。', 'game'];
     if (c === 'l') return [nm(r) + 'に負ける', '勝負に負けた。', 'game'];
+    if (c === 'n') return [nm(r) + 'と、宝箱を山分けする', '信じて、よかった。', 'prize'];
+    if (c === 'v') return [nm(r) + 'と、宝箱を取り合う', 'ふたりとも、よくばりすぎた。', 'bad'];
     if (c === 'a') { const [k, q] = r.split('-'); return ['「' + (D.cards[k] || D.skills[k]).n + '」を受ける', nm(q) + 'にやられた。', 'tease']; }
     if (c === 'o') return ['落とし穴に落ちる', nm(r) + 'がほった穴だった。', 'bad'];
     if (c === 'x') return [r === '1' ? '賭けに勝つ' : '賭けに負ける', r === '1' ? '手がふるえた。' : '空がきれいだった。', 'money'];
@@ -1865,7 +1978,7 @@ const E = (() => {
     return [code, '', 'prize'];
   }
 
-  return { VER, HAND, RESTS, HILO, RACE, CHEER, CMAX, ROU, SLOT, UPN, FLAG, TOLL, WORK, GOAL, CASINO, TEAM, canBet, bets, role, sum21, power, fee, safe, RATE, RATEB, scale, r10, comma, create, act, auto, needs, board, node, what, TEASE, wage, base, rate, guess, ahead, steps, targets, stakes, odds, bet3, climb, climbAt, fakeInput: (S, p) => { const T = { ...S, rc: (Math.random() * 1e9) | 0 }; return fakeInput(T, S.step, p); }, itemValue, ab, others, MAPS };
+  return { VER, HAND, RESTS, HILO, RACE, CHEER, CMAX, ROU, SLOT, UPN, FLAG, TOLL, WORK, GOAL, CASINO, TEAM, DU, DR, REAL, TAG, HOI, AIKO, dlist, roof, canBet, bets, role, sum21, power, fee, safe, RATE, RATEB, scale, r10, comma, create, act, auto, needs, board, node, what, TEASE, wage, base, rate, guess, ahead, steps, targets, stakes, odds, bet3, climb, climbAt, fakeInput: (S, p) => { const T = { ...S, rc: (Math.random() * 1e9) | 0 }; return fakeInput(T, S.step, p); }, itemValue, ab, others, MAPS };
 })();
 
 if (typeof module !== 'undefined') module.exports = E;
@@ -1981,7 +2094,7 @@ class Net {
   constructor(code, on, relays) { Object.assign(this, { code, on, relays: relays || RELAYS, links: [], seen: new Map() }); }
   async open() {
     const te = new TextEncoder(), base = await crypto.subtle.importKey('raw', te.encode(this.code), 'PBKDF2', false, ['deriveBits']);
-    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: te.encode('yama-ari-tani-ari/4'), iterations: 60000, hash: 'SHA-256' }, base, 384));
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: te.encode('yama-ari-tani-ari/5'), iterations: 60000, hash: 'SHA-256' }, base, 384));
     this.key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']);      // 前半は鍵
     const room = 'yamaari/' + [...bits.slice(32)].map(b => b.toString(16).padStart(2, '0')).join('');                 // 後半は部屋の住所
     this.live = room + '/a'; this.kept = room + '/s';
@@ -2136,7 +2249,7 @@ class Room {
 
   /* ---------- 進行係。1秒に4回見回る ---------- */
   /* 答えを待つ長さ(ミリ秒)。しゃべって読み合う勝負は、長めに取る */
-  limit(S) { const st = S.step; return st.k === 'draft' ? 60000 : st.k === 'cross' ? 26000 : st.k === 'cheer' ? 34000 : st.k === 'clap' ? 25000 : st.g === 'tap' || st.g === 'ttap' ? st.w + 15000 : st.k === 'fight' ? (st.g === 'num' ? 20000 : 90000) : st.g === 'tug' ? 34000 : st.g === 'pot' || st.g === 'bid' || st.g === 'trps' ? 75000 : 60000; }
+  limit(S) { const st = S.step; return st.k === 'draft' ? 60000 : st.k === 'cross' ? 26000 : st.k === 'cheer' ? 34000 : st.k === 'clap' ? 25000 : st.k === 'fight' ? (st.g === 'sumo' ? 34000 : st.g === 'tap' || st.g === 'hit' || st.g === 'stop' ? 75000 : 90000) : st.g === 'tap' || st.g === 'ttap' ? st.w + 25000 : st.g === 'tug' ? 34000 : st.g === 'pot' || st.g === 'bid' || st.g === 'trps' ? 75000 : 60000; }
   tick() {
     const S = this.S; if (!S || S.ph !== 'play' || !S.step || S.step.k === 'over') return;
     if (this.ui.busy()) { this.key = null; return; }
@@ -2145,7 +2258,7 @@ class Room {
     if (need.length) {                                               // 全員の答えを待つ場面
       if (!this.isRef()) { if (this.net && t > this.limit(S) + 9000) this.finish(); return; }
       const wait = need.filter(p => !S.ps[p].cpu && this.inp.x[p] === undefined && (this.alive(p) || t < 9000));
-      if ((!wait.length && t > (S.step.k === 'cross' ? this.show(S) : S.step.k === 'fight' && S.step.g === 'num' ? 300 : 700)) || (this.net && t > this.limit(S))) this.finish();
+      if ((!wait.length && t > (S.step.k === 'cross' ? this.show(S) : 700)) || (this.net && t > this.limit(S))) this.finish();
       return;
     }
     const p = S.step.p, P = S.ps[p]; if (!P || !this.isRef()) return;
@@ -2555,6 +2668,20 @@ const Art = (() => {
     rou: `<circle cx="24" cy="26" r="19" fill="#fff"/><path d="M24 26V7A19 19 0 0 1 40.500 16.500zM24 26l16.500 9.500A19 19 0 0 1 24 45zM24 26L7.500 35.500a19 19 0 0 1 0-19z" fill="#e5432d"/><circle cx="24" cy="26" r="5" fill="#ffc52e"/><path d="M19 1h10l-5 9z" fill="${INK}"/>`,
     slot: `<path d="M37 28h5V13" stroke-width="4"/><circle cx="42" cy="10" r="4" fill="#ffc52e"/><rect x="3" y="7" width="34" height="37" rx="6" fill="#e5432d"/><rect x="7.500" y="17" width="25" height="15" rx="2" fill="#fff"/><path d="M16 17v15M24 17v15" stroke-width="2"/><path d="M10 21.500h3.500l-2 6.500M18.500 21.500H22L20 28M26.500 21.500H30L28 28" stroke="#e5432d" stroke-width="2.200"/><path d="M12 38.500h16" stroke="#ffc52e" stroke-width="3.400"/><path d="M13 12h14" stroke="#ffc52e" stroke-width="3"/>`,
     chin: `<rect x="8" y="9" width="14" height="14" rx="3.500" fill="#fff" transform="rotate(-12 15 16)"/><rect x="26" y="7" width="14" height="14" rx="3.500" fill="#fff" transform="rotate(14 33 14)"/><rect x="17" y="13" width="14" height="14" rx="3.500" fill="#fff"/><circle cx="24" cy="19" r="2.600" fill="#e5432d" stroke="none"/><circle cx="13" cy="14" r="1.7" fill="${INK}" stroke="none"/><circle cx="17" cy="18" r="1.7" fill="${INK}" stroke="none"/><circle cx="31" cy="11" r="1.7" fill="${INK}" stroke="none"/><circle cx="35" cy="17" r="1.7" fill="${INK}" stroke="none"/><path d="M2 24h44q-1 20-22 20T2 24z" fill="#3c6fb0"/><path d="M9 32q15 8 30 0" stroke="#fff" stroke-width="2.600"/>`,
+    tag: `<path d="M5 24 22 7h19q3 0 3 3v19L27 44z" fill="#ffc52e" stroke-width="2.800"/><circle cx="37" cy="14" r="3" fill="#fff"/><path d="M18.500 20.500l7 5 1.500-8.500M25.500 25.500l6 6M20 30.500l8-8M23.500 34l8-8" stroke-width="2.600"/>`,
+    donguri: `<path d="M12 21q-1 13 12 23 13-10 12-23z" fill="#c97b3d"/><path d="M8 22q0-13 16-13t16 13q-16 5-32 0z" fill="#8a5a2b"/><path d="M24 9V4" stroke-width="3.500"/><path d="M14 16l5 5M21 13l6 8M29 13l5 6" stroke-width="1.600"/><path d="M17 27q0 5 4 9" stroke="#f0b27a"/>`,
+    gap: `<rect x="4" y="11" width="20" height="28" rx="3.500" fill="#fff" transform="rotate(-9 14 25)"/><rect x="24" y="9" width="20" height="28" rx="3.500" fill="#ffc52e" transform="rotate(8 34 23)"/><path d="M10 20q3-4 6-1t-3 5q6 1 3 6t-7 0M36 15l-6 10h9M36.500 20l-2 11" stroke-width="2.800"/>`,
+    hoi: `<path d="M3 30h13v14H3z" fill="#2b6fd6"/><path d="M16 29q0-9 8-9h18q4 0 4 3.500T42 27H31q4 1 3 4 2 2 0 4 1 3-2 4-1 4-6 4h-4q-6 0-6-6z" fill="#ffe3c6"/><path d="M28 12l3-7M36 13l6-5M22 13l-3-6" stroke="#e5432d" stroke-width="3"/>`,
+    head: `<circle cx="24" cy="31" r="14" fill="#ffe3c6"/><path d="M19 34v.1M29 34v.1" stroke-width="4"/><path d="M20.500 39q3.500 2.500 7 0" stroke-width="2.200"/><rect x="14" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M20.500 10q3.500-4 6.500-.5 1.500 3.500-3.200 6v2.500M23.800 22.500v.1" stroke="#e5432d" stroke-width="3"/>`,
+    chest: `<path d="M5 22h38v19H5z" fill="#c97b3d"/><path d="M5 22Q5 8 17 8h14q12 0 12 14z" fill="#a9632c"/><path d="M12 9.500V41M36 9.500V41" stroke="#ffc52e" stroke-width="3.500"/><path d="M5 22h38"/><rect x="19" y="18" width="10" height="11" rx="2" fill="#ffc52e"/><path d="M24 22.500v2.500" stroke-width="3"/>`,
+    chestop: `<path d="M6 17Q4 3 16 2h16q12 1 10 15z" fill="#a9632c"/><path d="M9 25q1-7 6-6 2-6 8-4 5-4 9 1 7-1 7 9z" fill="#ffc52e"/><path d="M16 21v.1M24 19v.1M31 21v.1" stroke="#fff" stroke-width="3.500"/><path d="M5 25h38v18H5z" fill="#c97b3d"/><path d="M12 25v18M36 25v18" stroke="#ffc52e" stroke-width="3.500"/><rect x="19" y="24" width="10" height="9" rx="2" fill="#ffc52e"/>`,
+    tapb: `<path d="M6 32v5q0 6 18 6t18-6v-5z" fill="#8a96a0"/><ellipse cx="24" cy="32" rx="18" ry="6.500" fill="#cfd8db"/><path d="M12 28v3q0 4 12 4t12-4v-3z" fill="#b32a18"/><ellipse cx="24" cy="27" rx="12" ry="5" fill="#e5432d"/><path d="M24 17V5M13 19 7 9M35 19l6-10" stroke="#e5432d" stroke-width="3.200"/>`,
+    hammer: `<path d="M23 24 11 44" stroke-width="9"/><path d="M23 24 11 44" stroke="#ffc52e" stroke-width="4"/><g transform="rotate(30 27 16)"><rect x="17" y="8" width="20" height="16" fill="#ffc52e"/><path d="M22 8v16M27 8v16M32 8v16" stroke-width="1.800"/><rect x="10" y="5" width="8" height="22" rx="4" fill="#e5432d"/><rect x="36" y="5" width="8" height="22" rx="4" fill="#e5432d"/></g>`,
+    helmet: `<path d="M7 33Q7 11 24 11t17 22z" fill="#2b9fd0"/><path d="M19 12v14M29 12v14" stroke-width="2.200"/><path d="M19 11q5-4 10 0v11H19z" fill="#7fd0ea"/><path d="M4 33h40v4q-20 6-40 0z" fill="#1f7fae"/>`,
+    sumo: `<path d="M24 22v22" stroke-width="7.500"/><path d="M24 22v22" stroke="#c97b3d" stroke-width="2.800"/><path d="M24 22Q8 23 9 12 10 3 24 6q14-3 15 6 1 11-15 10z" fill="#4a5262"/><path d="M24 22q-13 1-15 8-1 7 15 5 16 2 15-5-2-7-15-8z" fill="#4a5262"/><circle cx="24" cy="14" r="4" fill="#ffc52e" stroke-width="2"/><path d="M19 30q5 2 10 0" stroke="#ffc52e" stroke-width="2.200"/>`,
+    stop: `<path d="M20 4h8v6h-8z" fill="#c98a00"/><path d="M37 11l4 4" stroke-width="4.500"/><circle cx="24" cy="27" r="17" fill="#fff"/><circle cx="24" cy="27" r="12.500" fill="#cfeaf6" stroke-width="1.800"/><path d="M24 27V14.500A12.500 12.500 0 0 1 35 21z" fill="#e5432d" stroke-width="1.800"/><path d="M24 19v8l6 4"/>`,
+    mouth: `<path d="M6 8h36v24H26L14 42v-10H6z" fill="#fff"/><path d="M15 17h18M15 23.500h11" stroke-width="3"/>`, laugh: `<circle cx="24" cy="24" r="19" fill="#ffc52e"/><path d="M13 19q3-4 6 0M29 19q3-4 6 0" stroke-width="3"/><path d="M13 26h22q-1 12-11 12T13 26z" fill="#e5432d"/><path d="M15 27h18v3H15z" fill="#fff" stroke="none"/>`,
+    arm: `<path d="M4 40h40" stroke-width="4"/><path d="M8 40 22 14M40 40 26 14" stroke-width="13"/><path d="M8 40 22 14" stroke="#ffe3c6" stroke-width="7.500"/><path d="M40 40 26 14" stroke="#f0c49a" stroke-width="7.500"/><rect x="16" y="6" width="16" height="13" rx="5" fill="#ffe3c6"/><path d="M20 12h8" stroke-width="2.200"/>`,
     bj: `<rect x="6" y="9" width="21" height="30" rx="3.500" fill="#fff" transform="rotate(-10 16 24)"/><rect x="20" y="8" width="21" height="30" rx="3.500" fill="#fff" transform="rotate(9 30 23)"/><path d="M12 20q3-3 4 0t-4 7l6-1" stroke-width="2.600"/><path d="M29 18l4-2.500-1.500 13" stroke="#e5432d" stroke-width="3"/>`,
     prize: `<path d="M14 11H7q0 11 9 12M34 11h7q0 11-9 12"/><path d="M14 7h20v12q0 10-10 10T14 19z" fill="#ffc52e"/><path d="M24 29v7M16 41h16v-5H16z" fill="#c97b3d"/><path d="M19 12v7" stroke="#fff" stroke-width="3"/>`,
   };
@@ -2577,13 +2704,14 @@ const Art = (() => {
       `<path d="M18 18 16-1l13 9zM48 18 50-1 37 8z" fill="${c}"/><path d="M20 10l-1-5 5 3.500zM46 10l1-5-5 3.500z" fill="${l}" stroke="none"/><path d="M17 20q2-13 16-13t16 13" stroke-width="5"/><path d="M17 20q2-13 16-13t16 13" stroke="${c}" stroke-width="1.500"/>`,
     ][f] || '';
   }
-  /* o.photo=写真 o.head=顔だけ o.sad=しょんぼり顔 */
+  /* o.photo=写真 o.head=顔だけ o.sad=しょんぼり顔 o.look=顔の向き [横, たて] */
   function hiker(p, o = {}) {
     const c = COLORS[p.c] || COLORS[0], d = mix(c, '#000000', .25), id = 'hc' + (clip++);
+    const lk = o.look ? `transform="translate(${o.look[0] * 6} ${o.look[1] * 6})"` : '';
     const eyes = o.sad ? '<path d="M25 29q2-2 4 0M37 29q2-2 4 0M30 36.500q3-3 6 0" stroke-width="2.200"/>' : '<path d="M27.500 28.500v.1M39 28.500v.1" stroke-width="4"/><path d="M29.500 33.500q3.500 3.500 7.500 0" stroke-width="2.200"/>';
     const head = o.photo
-      ? `<clipPath id="${id}"><circle cx="33" cy="27" r="17"/></clipPath><image href="${o.photo}" x="16" y="10" width="34" height="34" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/><circle cx="33" cy="27" r="17"/>`
-      : `<circle cx="33" cy="26" r="16.500" fill="#ffe9cf"/><path d="M22.500 33.500h2.500M41 33.500h2.500" stroke="#f5a99a" stroke-width="3.500"/>${eyes}`;
+      ? `<clipPath id="${id}"><circle cx="33" cy="27" r="17"/></clipPath><g clip-path="url(#${id})"><image href="${o.photo}" ${o.look ? 'x="9" y="3" width="48" height="48"' : 'x="16" y="10" width="34" height="34"'} ${lk} preserveAspectRatio="xMidYMid slice"/></g><circle cx="33" cy="27" r="17"/>`
+      : `<circle cx="33" cy="26" r="16.500" fill="#ffe9cf"/>${o.look && o.look[0] ? '' : `<path d="M22.500 33.500h2.500M41 33.500h2.500" stroke="#f5a99a" stroke-width="3.500" ${lk}/>`}<g ${lk}>${eyes}</g>`;
     if (o.head) return `<svg viewBox="4 -12 60 60" aria-hidden="true">${g(head + hat(p.f, c), 2.6)}</svg>`;
     return `<svg viewBox="0 -12 64 92" aria-hidden="true"><ellipse cx="32" cy="76" rx="18" ry="4" fill="${INK}" opacity=".22"/>${g(
       `<rect x="11" y="42" width="16" height="25" rx="6" fill="${d}"/><path d="M27 64v10M39 64v10" stroke-width="7"/><path d="M22 43q11-6 22 0l4 21q-15 6-30 0z" fill="${c}"/><path d="M55 40 57 75" stroke="#8a5a2b" stroke-width="3.500"/><path d="M42 48q7 1 12 5" stroke-width="7"/><path d="M42 48q7 1 12 5" stroke="${c}" stroke-width="3"/><circle cx="55" cy="54" r="3.500" fill="#ffe9cf" stroke-width="2"/>` + head + hat(p.f, c), 2.6)}</svg>`;
@@ -2603,6 +2731,19 @@ const Art = (() => {
   const PIP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
   const die = n => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="12" fill="#fff" stroke="${INK}" stroke-width="4"/>${PIP[n].map(([x, y]) => `<circle cx="${30 + x * 14}" cy="${30 + y * 14}" r="${n === 1 ? 9 : 5}" fill="${n === 1 ? '#e5432d' : INK}"/>`).join('')}</svg>`;
   const cup = () => `<svg viewBox="0 0 150 130" aria-hidden="true"><path d="M22 118 34 26Q75 4 116 26l12 92Q75 138 22 118z" fill="#c97b3d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M31 48q44 17 88 0M28 72q47 18 94 0M25 96q50 18 100 0" fill="none" stroke="#8d5629" stroke-width="5"/><path d="M52 22l-8 98M75 17v108M98 22l8 98" fill="none" stroke="#8d5629" stroke-width="3" opacity=".7"/></svg>`;
+
+  /* ---------- 手(100×100)。形を重ねて、まわりをまとめて1本の線で囲む ---------- */
+  const blob = (s, c) => `<g fill="${INK}" stroke="${INK}" stroke-width="9" stroke-linejoin="round">${s}</g><g fill="${c}">${s}</g>`;
+  const bar = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" ${r ? `transform="rotate(${r} ${x + w / 2} ${y + h - w / 2})"` : ''}/>`, thumb = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" ${r ? `transform="rotate(${r} ${x + h / 2} ${y + h / 2})"` : ''}/>`;
+  const cr = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`, wrist = '<rect x="35" y="66" width="30" height="40" rx="6"/>';
+  const HANDS = {
+    gu: [wrist + '<rect x="17" y="32" width="66" height="46" rx="20"/>' + bar(17, 24, 19, 34) + bar(33, 18, 19, 40) + bar(49, 18, 19, 40) + bar(65, 25, 18, 32) + thumb(13, 48, 52, 19, 5), cr('M35.500 28V46M51.500 24V47M67.500 28V52M22 47.500q24-3 40 6 6 5 0 11-10 5-24 3')],
+    choki: [wrist + '<rect x="24" y="46" width="52" height="36" rx="17"/>' + bar(24, 2, 18, 62, -13) + bar(47, 0, 18, 62, 13) + bar(62, 45, 16, 26) + thumb(28, 56, 42, 17, -4), cr('M44 50l3 6M62 50q-1 8 0 12M31 56q20-6 34-2 7 4 2 11-8 5-20 5')],
+    pa: [wrist + '<rect x="24" y="46" width="52" height="40" rx="17"/>' + bar(22, 15, 16, 50, -13) + bar(36, 5, 16.500, 56, -4) + bar(51, 6, 16.500, 56, 6) + bar(65, 21, 15, 44, 17) + bar(18, 39, 16, 42, -52), cr('M37 71q8 6 22 1M39 49v3M51.500 47v4M64 50l-1 3')],
+    yubi: [wrist + '<rect x="24" y="42" width="52" height="40" rx="17"/>' + bar(26, 0, 19, 66) + bar(43, 36, 16, 30) + bar(56, 38, 15, 28) + bar(67, 42, 13, 24) + thumb(22, 58, 38, 17, -6), cr('M44.500 42v14M58 44v13M69 48v11M26 57q18-6 29-3 7 4 1 11-6 4-14 4')],
+  };
+  const hand = (k, c) => `<svg viewBox="-11 -8 115 112" aria-hidden="true">${blob(HANDS[k][0], c || '#ffe3c6')}${HANDS[k][1]}</svg>`;
+  const JAN = ['gu', 'choki', 'pa'], jan = i => hand(JAN[i]);
 
   /* ---------- 景色の部品。x,y は足もとの位置 ---------- */
   const at = (x, y, s, inner) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${inner}</g>`;
@@ -2765,7 +2906,7 @@ const Art = (() => {
     <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round">${word}</g><g fill="${INK}">${word}</g><g transform="rotate(4 352 92)"><path d="M331 18h42v132l-21-11-21 11z" fill="#e5432d" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${[...'人生すごろく'].map((c, i) => `<text x="352" y="${41 + i * 18.5}" font-size="17" text-anchor="middle" class="dela" fill="#fff">${c}</text>`).join('')}</g></svg>`;
   }
   const BAND = ['#a6cf4f', '#3f9d5f', '#ee9a35', '#8f86b5', '#d9e8f2'];      // 5つの区間の色(進み具合の線で使う)
-  return { INK, COLORS, COLOR_NAMES, HATS, mix, icon, I, hiker, map, wheel, obj, at, g, poster, racer, die, cup, NODE, BAND };
+  return { INK, COLORS, COLOR_NAMES, HATS, mix, icon, I, hiker, map, wheel, obj, at, g, poster, racer, die, cup, hand, jan, NODE, BAND };
 })();
 </script>
 <script>
@@ -2861,10 +3002,14 @@ const teams = (S, tm, info) => `<div class="tms">${[0, 1].map(k => `<div class="
 async function showTeam(f, S) {
   const st = f.st, HAND3 = ['グー', 'チョキ', 'パー'], tug = st.g === 'tug', val = p => st.g === 'trps' ? HAND3[f.a[p]] : tug ? f.a[p] + '回' : st.g === 'ttap' ? (f.a[p] >= 1000 ? 'お手つき' : (f.a[p] / 1000).toFixed(3) + '秒') : '';
   const big = k => st.g === 'trps' ? HAND3[f.h[k]] : tug ? f.v[k].toFixed(1) + '回' : st.g === 'ttap' ? (f.v[k] / 1000).toFixed(3) + '秒' : '', dif = tug ? Math.max(.12, Math.min(1, Math.abs(f.v[0] - f.v[1]) / Math.max(8, f.v[0] + f.v[1]) * 5)) : .6;
+  const split = st.g === 'trps' ? [0, 1].filter(k => { const c = [0, 0, 0]; st.tm.forEach((t, p) => { if (t === k) c[f.a[p]]++; }); return c.filter(x => x === Math.max(...c)).length > 1; }) : [];      // チームの中で、手が割れた
   const e = stage(`<div class="tgb"><p class="cp">${D.group[st.g].n}</p>${teams(S, st.tm, st.g === 'trep' ? null : val)}${st.g === 'trep' ? '' : `<div class="tv dela"><span class="t0">${big(0)}</span><small>${st.g === 'trps' ? 'チームの手' : '1人あたり'}</small><span class="t1">${big(1)}</span></div>`}
-    <div class="rope"><div class="rp"><i></i></div></div><h3 class="dela">&nbsp;</h3><p class="gt">&nbsp;</p></div>`, 'team');
-  Sfx.roll(1500); await wait(1700); e.classList.add('s2'); Sfx.don(); await wait(st.g === 'trep' ? 300 : 1200); const rp = $('.rp', e); rp.style.setProperty('--x', (f.w ? 1 : -1) * dif * 36 + '%'); e.classList.add('s3'); Sfx.roll(900); await wait(1300);
-  $('h3', e).textContent = TM[f.w][0] + 'チームの勝ち'; $('.gt', e).textContent = f.tie === 1 ? 'あいこ。手がよくそろっていたほうの勝ち。' : f.tie === 2 ? '引き分け。最後は、くじで決まった。' : `負けたチームは、1人 ${yen(st.b)}円を払う。`; $('.tmx.t' + f.w, e).classList.add('win'); $('.tmx.t' + (1 - f.w), e).classList.add('lose'); Sfx.don(); boom('cheer', .55); buzz(30); applyDs(f.ds); await wait(3000); stageOff();
+    <div class="rope"><div class="rp"><i></i></div></div><h3 class="dela">&nbsp;</h3><p class="gt">&nbsp;</p></div>`, 'team'); if (tug || st.g === 'ttap') A.cardAt += 1500;
+  Sfx.roll(1500); await wait(1700); e.classList.add('s2'); Sfx.don(); if (split.length) $('.gt', e).textContent = split.map(k => `${TM[k][0]}は手が割れたので、くじで「${HAND3[f.h[k]]}」`).join('。') + 'になった'; await wait(st.g === 'trep' ? 300 : split.length ? 2200 : 1200); const rp = $('.rp', e); rp.style.setProperty('--x', f.tie === 2 ? 0 : (f.w ? 1 : -1) * dif * 36 + '%'); e.classList.add('s3'); Sfx.roll(900); await wait(1300);
+  if (f.tie === 2) {                                                 // 引き分けは、赤と白の輪を回して決める
+    $('h3', e).textContent = '引き分け! 決着のルーレット'; $('.gt', e).textContent = 'どちらの色で止まるか'; Sfx.don(); await wait(900); const r = $('.rope', e); r.className = 'twh'; await wheel2(r, TM[0][1], '#fff', f.w, k => { $('.tmx.t' + k, e).classList.remove('lose'); $('.tmx.t' + (1 - k), e).classList.add('lose'); }); await wait(600); [0, 1].forEach(k => $('.tmx.t' + k, e).classList.remove('lose'));
+  }
+  $('h3', e).textContent = TM[f.w][0] + 'チームの勝ち'; $('.gt', e).textContent = f.tie === 1 ? 'あいこ。手がよくそろっていたほうの勝ち。' : `負けたチームは、1人 ${yen(st.b)}円を払う。`; $('.tmx.t' + f.w, e).classList.add('win'); $('.tmx.t' + (1 - f.w), e).classList.add('lose'); Sfx.don(); boom('cheer', .55); buzz(30); applyDs(f.ds); await wait(3000); stageOff();
 }
 /* 綱引き。8秒の間に、画面をたたいた回数を数える。全員がほぼ同時に始まる */
 const Tug = { key: 0 };
@@ -3105,6 +3250,278 @@ async function showCross(f, S) {                                     // 結果�
 </script>
 <script>
 /* ============================================================
+   duel.js  1対1の勝負
+   ・名前とルール(GAME)          ・相手、しかた、賭け金を選ぶ画面(duelSheet)
+   ・手を選ぶ画面(duelAsk)       ・その場で競う画面(相撲、時間当て、たたいてかぶって、早押し)
+   ・見せる演出: 顔合わせ(showVs) → 勝負(showFight) → 引き分けが続いたら、決着のルーレット(showLast)
+   どちらが勝つかは engine.js が先に決めている。演出は、それを見せるだけ。
+   ============================================================ */
+const JAN3 = ['グー', 'チョキ', 'パー'], WAY4 = ['上', '右', '下', '左'], LOOK4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+/* [名前, ルール, ひとこと, 絵柄] */
+const GAME = {
+  rps: ['じゃんけん', '出す手を、それぞれのスマホで選ぶ。選ぶ前に、話して読み合おう。', '出す手を、こっそり選ぶ', 'gu'],
+  tag: ['値札じゃんけん', '勝ったときの賞金が、出した手によってちがう。高い手ほど出したいけれど、相手にも読まれやすい。', '出す手によって、賞金が変わる', 'tag'],
+  hand: ['どっちの手', 'いどんだ人が、どんぐりを左右どちらかの手にかくす。相手が当てれば、相手の勝ち。声に出して、だまし合おう。', 'かくした手を、当てられたら負け', 'donguri'],
+  gap: ['数字の読み合い', '1〜5を選び、大きいほうが勝ち。ただし1ちがいなら、小さいほうが勝つ。', '大きいほうが勝ち。1ちがいなら逆', 'gap'],
+  hoi: ['あっち向いてホイ', 'いどんだ人が指さし、相手は顔を向ける。同じ向きなら、いどんだ人が3倍もらう。ちがう向きなら、相手の勝ち。', '向きが合えば3倍。外せば負け', 'hoi'],
+  head: ['おでこカード', '1〜10のカードを、1枚ずつおでこに当てる。見えるのは、相手のカードだけ。勝負して、大きいほうが勝ち。降りれば、半分払うだけですむ。', '自分のカードだけが見えない', 'head'],
+  split: ['宝箱の山分け', '「山分け」か「ひとり占め」を、同時に選ぶ。片方だけがひとり占めなら、その人が全部もらう。ふたりともひとり占めなら、番人におこられて、ふたりとも払う。', '信じるか、だしぬくか', 'chest'],
+  tap: ['早押し', '画面が赤くなったら、すぐ押す。速いほうが勝ち。', '赤くなったら、すぐ押す', 'tapb'],
+  hit: ['たたいて、かぶって', 'スマホが、ふたりの手を出す。自分の手が勝ちなら「たたく」、負けなら「かぶる」。正しいほうを、先に押した人の勝ち。あいこのときに押すと、お手つき。', 'じゃんけんを見て、すぐ押す', 'hammer'],
+  sumo: ['トントン相撲', '7秒の間に、画面をたくさんたたいたほうの勝ち。', '7秒間、連打で押し合う', 'sumo'],
+  stop: ['ぴったりストップ', '決められた秒数を、頭の中で数えて止める。近いほうの勝ち。時計は、始めの2秒しか見えない。', '時計を見ずに、時間を当てる', 'stop'],
+  num: ['ルーレット対決', 'ふたり同時にルーレットを回して、大きい目を出したほうの勝ち。', '大きい目を出したほうの勝ち', 'rou'],
+  jan: ['本物のじゃんけん', 'スマホを置いて、ふたりでじゃんけんをする。', 'ふたりで、実際にやる', 'gu'],
+  jtag: ['本物の値札じゃんけん', '勝ったときの賞金が、出した手によってちがう。スマホを置いて、ふたりでじゃんけんをする。', '出す手によって、賞金が変わる', 'tag'],
+  jhoi: ['本物のあっち向いてホイ', 'じゃんけんに勝ったほうが、指をさす。相手の顔が先につられたら、勝ち。', 'ふたりで、実際にやる', 'hoi'],
+  yubi: ['指ずもう', '手を組んで、相手の親指を押さえたまま、10まで数えたら勝ち。', '親指を、10秒おさえる', 'yubi'],
+  nira: ['にらめっこ', '顔を見合わせて、先に笑ったほうの負け。', '先に笑ったら負け', 'laugh'],
+  ude: ['腕ずもう', '台にひじをつけて組む。先に手の甲がついたほうの負け。', '力くらべ', 'arm'],
+  kuchi: ['早口言葉', '同じ言葉を、順番に3回ずつ言う。先につっかえたほうの負け。判定は、まわりの人。', '3回、かまずに言う', 'mouth'],
+  koko: ['古今東西', 'お題に合う物を、手をたたきながら交互に言う。先につまったほうの負け。', 'お題の物を、交互に言う', 'mouth'],
+};
+const duIc = (g, z) => ['gu', 'yubi'].includes(GAME[g][3]) ? `<span class="hic" style="width:${z}px">${Art.hand(GAME[g][3])}</span>` : Art.icon(GAME[g][3], z);
+/* 賭け金の下に出す、この勝負だけのお金の決まり */
+const wageNote = (g, s, st) => g === 'tag' || g === 'jtag' ? `出す手によって、賞金は ${E.TAG.map(x => yen(E.r10(s * x))).join('・')}円のどれかになる。` : g === 'hoi' ? `向きが合えば ${yen(s * E.HOI)}円もらい、外せば ${yen(s)}円払う。` : g === 'head' ? `降りた人は、半分の ${yen(E.r10(s / 2))}円を払う。` : g === 'split' ? `宝箱の中身は ${yen(s * 2)}円。山分けなら、${yen(s)}円ずつ。ふたりともひとり占めなら、${yen(s)}円ずつ払う。` : '';
+
+/* ---------- いどむ人の画面。相手 → 勝負のしかたと賭け金 ---------- */
+function duelSheet(S, p) {
+  const st = S.step, solo = st.o.length === 1, d = A.du && A.du.v === S.v ? A.du : (A.du = { v: S.v, q: solo ? st.o[0] : -1, g: '', s: 1 }), old = A.sheet === 'step' && $('.dus') ? $('#sheet').scrollTop : 0;
+  const tm = !st.mt && !st.fr && S.ps.length >= 4 && (S.gm !== 'one' || S.ps.filter(P => !P.cpu).length >= 2), lv = (l, n) => `<div class="seg stk">${l.slice(0, n).map(([t, v, no], i) => `<button data-a="dus" data-x="${i}" class="${i === d.s ? 'on' : ''}" ${no ? 'disabled' : ''}>${t}<small>${yen(v)}</small></button>`).join('')}</div>`;
+  if (d.q === -1) return sheet(owner(S, p) + `<div class="row"><h2>だれに勝負をいどむ?</h2><div class="fix">${Art.icon('duel', 50)}</div></div>${st.fr ? '<p><b>道場破りなので、負けても払わない。</b></p>' : ''}${people(st.o, 'duq')}${tm ? `<button class="opt" data-a="duq" data-x="-2">${Art.icon('team', 40)}<div><b>全員で、チーム対決</b><span>2チームに分かれて戦う</span></div></button>` : ''}`, 'step');
+  const back = solo ? '' : '<button class="btn w s fix bk2" data-a="duq" data-x="-1">相手を変える</button>';
+  if (d.q === -2) { const l = [.5, 1, 2].map((x, i) => [['少し', 'ふつう', '大きく'][i], E.r10(st.s * x), 0]); d.s = Math.min(2, d.s); return sheet(owner(S, p) + `<div class="row"><h2>全員で、チーム対決</h2>${back.replace('相手を変える', '選び直す')}</div><p>赤と白に分かれて、綱引き、じゃんけん、早押しのどれかで戦う。負けたチームが、勝ったチームに払う。</p><p class="sub"><b>1人が払う額</b></p>${lv(l, 3)}<button class="btn" data-a="duteam">始める</button><i class="dus"></i>`, 'step'); }
+  const gl = E.dlist(S, d.q); if (!gl.includes(d.g)) d.g = gl[0]; const l = E.bets(S, p, d.q, d.g); if (st.fr || d.g === 'split') d.s = 1; while (d.s > 0 && l[d.s][2]) d.s--;
+  const note = wageNote(d.g, l[d.s][1], st), nm = esc(nameOf(d.q));
+  sheet(`<div class="ow2">${owner(S, p)}</div><div class="row"><h2>${st.mt === 1 ? 'はち合わせ。' : ''}${nm}と勝負</h2>${back}</div>${gl.length > 1 ? '<p class="sub ow2"><b>どれで勝負する?</b></p>' : ''}<div class="opts dg">${gl.map(g => `<button class="opt ${g === d.g ? 'on' : ''}" data-a="dug" data-x="${g}">${duIc(g, 42)}<div><b>${GAME[g][0]}</b><span>${GAME[g][2]}</span></div></button>`).join('')}</div>
+    ${st.fr ? `<p><b>道場破りなので、負けても払わない。勝てば ${yen(l[1][1])}円をもらう。</b></p>` : d.g === 'split' ? '' : `<p class="sub"><b>賭け金(負けたほうが払う)</b></p>${lv(l, 4)}`}${note ? `<p class="wn">${note}</p>` : ''}<button class="btn" data-a="dugo">この勝負をいどむ</button><i class="dus"></i>`, 'step'); $('#sheet').scrollTop = old;
+}
+
+/* ---------- 手を選ぶ画面 ---------- */
+const duHead = (S, st) => `<div class="fh">${ava(S.ps[st.p])}<b class="nm">${esc(nameOf(st.p))}</b><span class="dela">${yen(st.s)}円</span><b class="nm">${esc(nameOf(st.q))}</b>${ava(S.ps[st.q])}</div>${st.n ? `<p class="agn"><b>${st.n === 1 ? '引き分けで、もう1回' : 'また引き分け。次も分けたら、ルーレットで決着'}</b></p>` : ''}`;
+const nCard = (n, c) => `<span class="nc dela ${c || ''}">${n}</span>`;
+const headPic = (P, n, c) => `<div class="hp">${pic(P, { head: 1 })}${nCard(n, c)}</div>`;      // おでこにカードを当てた顔
+const priceOf = (st, i) => yen(E.r10(st.s * st.v[i])), priceRow = (st, c) => `<div class="hands ${c || ''}">${JAN3.map((t, i) => `<div>${Art.jan(i)}${c ? '' : `<b>${t}</b>`}<span class="prc dela">${priceOf(st, i)}</span></div>`).join('')}</div>`;
+const PICK = {
+  rps: () => `<div class="hands">${JAN3.map((t, i) => `<button data-a="ans" data-x="${i}">${Art.jan(i)}<b>${t}</b></button>`).join('')}</div>`,
+  tag: (S, st) => `<div class="hands">${JAN3.map((t, i) => `<button data-a="ans" data-x="${i}">${Art.jan(i)}<b>${t}</b><span class="prc dela">${priceOf(st, i)}</span></button>`).join('')}</div><p class="sub">数字は、その手で勝ったときにもらえる額。負けたときに払うのは、相手の手の額。</p>`,
+  hand: (S, st, p) => `<p><b>${p === st.p ? 'どんぐりを、どっちの手にかくす?' : `${esc(nameOf(st.p))}は、どっちの手にかくした?`}</b></p><div class="hands two"><button data-a="ans" data-x="0"><span class="mir">${Art.jan(0)}</span><b>左</b></button><button data-a="ans" data-x="1">${Art.jan(0)}<b>右</b></button></div>`,
+  gap: () => `<div class="nums dela">${[1, 2, 3, 4, 5].map(i => `<button data-a="ans" data-x="${i}">${i}</button>`).join('')}</div><p class="sub">例: 5は、4に負けて、3・2・1に勝つ。</p>`,
+  hoi: (S, st, p) => `<p><b>${p === st.p ? 'どっちを指さす?' : 'どっちを向く?'}</b>(向きが合えば ${p === st.p ? '＋' : '−'}${yen(st.s * E.HOI)}円、ちがえば ${p === st.p ? '−' : '＋'}${yen(st.s)}円)</p><div class="way4">${WAY4.map((t, i) => `<button class="w${i}" data-a="ans" data-x="${i}">${p === st.p ? `<span style="transform:rotate(${i * 90}deg)">${Art.hand('yubi')}</span>` : Art.hiker(S.ps[p], { head: 1, photo: photoOf(S.ps[p].id), look: LOOK4[i] })}<b>${t}</b></button>`).join('')}</div>`,
+  head: (S, st, p) => { const q = p === st.p ? st.q : st.p, i = p === st.p ? 1 : 0; return `<div class="hps"><div>${headPic(S.ps[p], '?', 'bk')}<p>自分</p></div><div>${headPic(S.ps[q], st.c[i])}<p>${esc(nameOf(q))}</p></div></div><div class="opts two">${opt({ a: 'ans', x: 1, b: '勝負する', s: `勝てば ${yen(st.s)}円`, cls: 'hot' })}${opt({ a: 'ans', x: 0, b: '降りる', s: `半分の ${yen(E.r10(st.s / 2))}円を払う` })}</div><p class="sub">「小さいね」「降りたら?」など、口では何を言ってもいい。</p>`; },
+  split: (S, st) => `<div class="cst">${Art.icon('chest', 84)}</div><div class="opts two">${opt({ a: 'ans', x: 0, b: '山分け', s: `両方なら ${yen(st.s)}ずつ` })}${opt({ a: 'ans', x: 1, b: 'ひとり占め', s: `自分だけなら ${yen(st.s * 2)}`, cls: 'hot' })}</div><p class="sub">相手だけがひとり占めなら、自分は0円。ふたりともひとり占めなら、${yen(st.s)}円ずつ払う。</p>`,
+};
+PICK.tap = PICK.hit = PICK.stop = () => '<button class="btn" data-a="tapgo">準備できた</button>';
+function duelAsk(S, st, hum, mine) {
+  const G = GAME[st.g], inp = A.room.inp.v === S.v ? A.room.inp.x : {}, p = mine.find(q => inp[q] === undefined), clock = A.mode === 'net' ? '<div class="clock"><i style="width:100%"></i></div><p class="tmr"></p>' : '';
+  if (!hum.length) return; if (E.REAL.includes(st.g)) return realDuel(S, st);
+  if (A.mode !== 'net' && hum.length === 2) return sheet(duHead(S, st) + `<h2>${G[0]}</h2><p>${G[1]}</p><p><b>スマホを、ふたりの間に置いてください。${esc(nameOf(st.p))}は手前、${esc(nameOf(st.q))}は向こう側を使います。</b></p><button class="btn" data-a="pairgo">始める</button>`, 'step');
+  if (st.g === 'sumo') return sumoRun(S, mine);
+  if (p === undefined) { sheet(duHead(S, st) + `<h2>${G[0]}</h2><p class="sub">${mine.length ? '答えがそろうのを待っています。' : ['tap', 'hit', 'stop'].includes(st.g) ? 'ふたりが、勝負しています。' : 'ふたりが、読み合っています。'}</p>${mine.length ? '' : watchDuel(S, st)}<div class="wait" id="wait"></div>${clock}`, 'step'); return waiting(); }
+  sheet(duHead(S, st) + `<div class="row"><h2>${G[0]}</h2><div class="fix">${duIc(st.g, 44)}</div></div><p>${G[1]}</p>${PICK[st.g](S, st, p)}${clock}`, 'step');
+}
+/* 見ている人だけにわかること */
+const watchDuel = (S, st) => st.g === 'head' ? `<div class="hps"><div>${headPic(S.ps[st.p], st.c[0])}<p>${esc(nameOf(st.p))}</p></div><div>${headPic(S.ps[st.q], st.c[1])}<p>${esc(nameOf(st.q))}</p></div></div><p class="sub">両方のカードが見えるのは、見ている人だけ。</p>` : st.v ? priceRow(st) : `<p>${GAME[st.g][1]}</p>`;
+/* 1台を囲んでいるとき: 実際にやって、勝った人を押す */
+function realDuel(S, st) {
+  const G = GAME[st.g], t = st.g === 'kuchi' ? D.kuchi[st.e] : st.g === 'koko' ? D.koko[st.e] : '';
+  sheet(duHead(S, st) + `<div class="row"><h2>${G[0]}</h2><div class="fix">${duIc(st.g, 48)}</div></div><p>${G[1]}</p>${t ? `<p class="odai dela">${esc(t)}</p>` : ''}` + (st.g === 'jtag' ? `<p><b>終わったら、勝った人の手を押す</b></p>${[st.p, st.q].map(p => `<div class="jt">${ava(S.ps[p])}<b class="nm">${esc(nameOf(p))}</b>${JAN3.map((h, i) => `<button data-a="realt" data-x="${p}" data-q="${i}">${Art.jan(i)}<span class="dela">${priceOf(st, i)}</span></button>`).join('')}</div>`).join('')}` : `<p><b>終わったら、勝ったほうを押す</b></p>${people([st.p, st.q], 'realw')}`), 'step');
+}
+
+/* ---------- その場で競う画面 ----------
+   速さや回数は、それぞれのスマホの中で計る。だから、通信の遅れは関係ない。
+   1台で人どうしのときは、画面を半分ずつ使う(向こう側の人の文字は、さかさまに出す) */
+const Live = { key: 0 };
+const half = (S, ps) => ps.length === 2 ? [ps[1], ps[0]] : ps;                                        // 上の半分に相手、下の半分に自分
+function halves(S, ps, cls) { return stage(`<div class="hvs">${half(S, ps).map((p, i, l) => `<div class="hv ${l.length === 2 && !i ? 'up' : ''}" data-p="${p}" style="--c:${Art.COLORS[S.ps[p].c]}"><div>${ps.length === 2 ? `<b class="nm">${esc(S.ps[p].nm)}</b>` : ''}${cls ? `<div class="icx">${Art.icon(cls, 92)}</div>` : ''}<p class="t1 dela"></p><p class="t2"></p></div></div>`).join('')}</div>`, 'half full'); }
+const liveOk = key => Live.key === key && A.V && A.V.v === key;
+function liveEnd(S, x) {                                             // 全員が終わったら答えを出す。x={人:答え}
+  Live.key = 0; const ps = Object.keys(x).map(Number); if (ps.length === 2) return lock(() => { stageOff(); A.room.commit({ k: 'gather', x }); }); stageOff(); answer(x[ps[0]]);
+}
+/* ぴったりストップ */
+function stopRun(S, ps) {
+  const st = S.step, key = S.v, k = A.k || 1, x = {}, e = halves(S, ps, 'stop'), h = p => $(`.hv[data-p="${p}"]`, e), t0 = performance.now() + 900, end = st.T * 1000 + 7000; Live.key = key;
+  ps.forEach(p => { $('.t1', h(p)).textContent = st.T + '秒'; $('.t2', h(p)).textContent = st.T + '秒たったと思ったら、画面を押す'; });
+  const put = (p, v) => { if (x[p] !== undefined || !liveOk(key)) return; x[p] = v; h(p).classList.add('dn'); $('.t1', h(p)).textContent = v > 60000 ? '時間切れ' : '止めた!'; $('.t2', h(p)).textContent = '何秒だったかは、このあとで'; Sfx.hit(); buzz(20); if (Object.keys(x).length === ps.length) setTimeout(() => liveOk(key) && liveEnd(S, x), 900 * k); };
+  e.onpointerdown = ev => { const b = ev.target.closest('.hv'); if (!b) return; ev.preventDefault(); const t = performance.now() - t0; if (t > 300) put(+b.dataset.p, Math.round(t)); };
+  const f = now => { if (!liveOk(key)) return; const t = now - t0; ps.forEach(p => { if (x[p] === undefined) { const v = $('.t1', h(p)), s = t < 0 ? '用意…' : t < 2000 ? (t / 1000).toFixed(2) : '?'; if (v.textContent !== s) v.textContent = s; } }); if (t > end) return ps.forEach(p => put(p, 99999)); if (Object.keys(x).length < ps.length) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+/* 早押し(1台で人どうし)。先に押したほうの勝ち */
+function pairTap(S, ps) {
+  const st = S.step, key = S.v, x = {}, e = halves(S, ps), h = p => $(`.hv[data-p="${p}"]`, e); let t0 = 0, over = false; Live.key = key; e.classList.add('wt'); ps.forEach(p => { $('.t1', h(p)).textContent = 'まだ…'; $('.t2', h(p)).textContent = '赤くなったら、自分の側を押す'; });
+  const fin = () => { if (over) return; over = true; ps.forEach(p => { if (x[p] === undefined) x[p] = Object.values(x).some(v => v > 5000) ? 900 : 4900; }); setTimeout(() => liveOk(key) && liveEnd(S, x), 1100); };
+  setTimeout(() => { if (!liveOk(key) || over) return; t0 = performance.now(); e.classList.add('go'); ps.forEach(p => { if (x[p] === undefined) $('.t1', h(p)).textContent = '押せ!'; }); Sfx.hit(); setTimeout(fin, 5000); }, st.w);
+  e.onpointerdown = ev => { const b = ev.target.closest('.hv'), p = b ? +b.dataset.p : -1; if (!b || x[p] !== undefined || over) return; ev.preventDefault(); x[p] = t0 ? Math.max(1, Math.round(performance.now() - t0)) : 9999; $('.t1', b).textContent = t0 ? (x[p] / 1000).toFixed(3) + '秒' : 'お手つき'; b.classList.add('dn'); t0 ? Sfx.pop() : Sfx.bad(); if (!t0) return fin(); setTimeout(fin, 700); };
+}
+/* たたいて、かぶって */
+function hitRun(S, p) {
+  const st = S.step, key = S.v, k = A.k || 1, i = p === st.p ? 0 : 1, q = i ? st.p : st.q; let t0 = 0, over = false; Live.key = key;
+  const e = stage(`<div class="hitr"><div class="op" style="--c:${Art.COLORS[S.ps[q].c]}"><b class="nm">${esc(S.ps[q].nm)}</b><div class="h"></div></div><p class="call dela">構えて…</p><div class="me" style="--c:${Art.COLORS[S.ps[p].c]}"><div class="h"></div><b class="nm">あなた</b></div><div class="bt"><button data-h="1">${Art.icon('helmet', 62)}<b class="dela">かぶる</b><small>負けのとき</small></button><button data-h="0">${Art.icon('hammer', 62)}<b class="dela">たたく</b><small>勝ちのとき</small></button></div></div>`, 'hitg full');
+  const [a, b] = [$('.op .h', e), $('.me .h', e)], call = t => { const c = $('.call', e); c.textContent = t; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }, set = l => { a.innerHTML = Art.jan(l[1 - i]); b.innerHTML = Art.jan(l[i]); }; [a, b].forEach(x => { x.innerHTML = Art.jan(0); });
+  const done = (x, t) => { if (over || !liveOk(key)) return; over = true; call(t); $$('.bt button', e).forEach(x => { x.disabled = true; }); setTimeout(() => liveOk(key) && liveEnd(S, { [p]: x }), 1100 * k); };
+  e.onpointerdown = ev => { const b = ev.target.closest('.bt button'); if (!b || over) return; ev.preventDefault(); b.classList.add('on'); if (!t0) { Sfx.bad(); return done(90000, 'お手つき!'); } const t = Math.max(1, Math.round(performance.now() - t0)); Sfx.hit(); buzz(25); done(t + (b.dataset.h === '1' ? 10000 : 0), (t / 1000).toFixed(3) + '秒!'); };
+  const nap = ms => new Promise(r => setTimeout(r, ms * k)), live = () => liveOk(key) && !over;
+  (async () => {
+    await nap(st.w); for (let n = 0; n < st.h.length; n++) {
+      if (!live()) return; e.classList.add('pump'); set([0, 0]); call(n ? 'あいこで' : 'じゃんけん'); Sfx.tone(440, 0, .1, 'square', .05); await nap(n ? 620 : 760); if (!live()) return;
+      e.classList.remove('pump'); set(st.h[n]); call(n ? 'しょ!' : 'ぽん!'); Sfx.don(); if (n === st.h.length - 1) { t0 = performance.now(); await nap(4000 / k); if (live()) done(90000, '時間切れ'); return; } await nap(1000);
+    }
+  })();
+}
+/* トントン相撲。ふたりが同時に始まる。見ている人にも、途中の様子が見える */
+const Sumo = { key: 0 };
+function sumoRun(S, mine) {
+  const st = S.step, key = S.v, k = A.k || 1; if (Sumo.key === key) return; Sumo.key = key; Live.key = key; if (A.sheet) closeSheet();
+  const X = arena(st, S, 'run'), e = X.e, n = { [st.p]: 0, [st.q]: 0 }, cp = p => 36 + (p * 7 + S.v) % 20, two = mine.length === 2; let on = false, over = false, sent = false;
+  $('.arn', e).insertAdjacentHTML('beforeend', `<div class="ring"><div class="dh"></div>${[X.hi, X.lo].map((p, i) => `<div class="rks r${i}">${pic(S.ps[p])}</div>`).join('')}</div><div class="tb"><i></i></div>`); if (two) e.classList.add('two');
+  const cn = p => $('.mo', X.of(p)), ring = $('.ring', e), bar = $('.tb i', e), show = p => { const c = cn(p); c.textContent = Math.round(n[p]); }; X.call('はっけよい');
+  X.note(two ? '自分の側を、できるだけ速くたたく' : mine.length ? '画面のどこでも、できるだけ速くたたく' : '見守りましょう');
+  e.onpointerdown = ev => { if (!on || !mine.length) return; ev.preventDefault(); const p = two ? (ev.clientY < e.clientHeight / 2 ? X.hi : X.lo) : mine[0]; n[p]++; show(p); const r = $('.rks.r' + (p === X.hi ? 0 : 1), e); r.classList.remove('b'); void r.offsetWidth; r.classList.add('b'); Sfx.tone(180 + (n[p] % 8) * 22, 0, .05, 'triangle', .1); if (!two) A.room.show1(p, n[p]); };
+  const t0 = performance.now(), T0 = 3200 * k, T1 = 7000 * k;
+  const f = now => {
+    if (Sumo.key !== key || !e.classList.contains('run')) return; const t = now - t0; if (t < T0) return requestAnimationFrame(f);
+    if (!on && !over) { on = true; e.classList.add('go'); X.call('のこった!'); X.note(''); boom('fue', .5); }
+    const q = Math.min(1, (t - T0) / T1); [st.p, st.q].forEach(p => { if (mine.includes(p)) return; n[p] = S.ps[p].cpu ? cp(p) * q : A.room.live.v === S.v && A.room.live.x[p] !== undefined ? A.room.live.x[p] : 40 * q; show(p); });
+    ring.style.setProperty('--x', Math.max(-1, Math.min(1, (n[X.lo] - n[X.hi]) / 11))); bar.style.width = (1 - q) * 100 + '%'; if (Math.floor(now / 420) !== Math.floor((now - 16) / 420)) Sfx.tone(140, 0, .05, 'triangle', .05);
+    if (q < 1) return requestAnimationFrame(f); if (sent) return; sent = over = true; on = false; e.classList.remove('go'); X.call('そこまで!'); X.note('結果を集めています…'); Sfx.hit(); if (two) return setTimeout(() => liveOk(key) && lock(() => A.room.commit({ k: 'gather', x: { ...n } })), 500); mine.forEach(p => A.room.answer(p, n[p]));
+  };
+  requestAnimationFrame(f);
+}
+function pairGo(S) { const st = S.step, ps = [st.p, st.q]; closeSheet(); if (st.g === 'sumo') return sumoRun(S, ps); (st.g === 'tap' ? pairTap : stopRun)(S, ps); }
+function tapGo(S) { const st = S.step, p = A.mode === 'net' ? myP() : E.needs(S).find(q => !S.ps[q].cpu); closeSheet(); if (st.k === 'fight' && st.g === 'hit') return hitRun(S, p); if (st.k === 'fight' && st.g === 'stop') return stopRun(S, [p]); tapStart(); }
+
+/* ---------- 勝負の舞台 ----------
+   画面をななめに分けて、下に自分、上に相手が立つ。.th に、出した手やカードが出る */
+function arena(st, S, cls) {
+  const m = myP(), lo = A.mode === 'net' ? (m === st.q ? st.q : st.p) : S.ps[st.p].cpu && !S.ps[st.q].cpu ? st.q : st.p, hi = lo === st.p ? st.q : st.p;
+  const sd = (p, c) => `<div class="sd ${c}" style="--c:${Art.COLORS[S.ps[p].c]}"><div class="who">${pic(S.ps[p])}</div><b class="nm">${esc(S.ps[p].nm)}</b><div class="th"></div><p class="mo dela"></p></div>`;
+  const e = stage(`<div class="arn" style="--k:${speed().toFixed(2)}">${sd(hi, 'hi')}${sd(lo, 'lo')}<div class="ttl"><b>${GAME[st.g][0]}</b><span class="dela">${st.g === 'split' ? '宝箱 ' + yen(st.s * 2) : yen(st.s)}円</span></div><p class="call dela"></p><p class="note"></p></div>`, 'duel ' + (cls || ''));
+  const X = {
+    e, lo, hi, of: p => $(p === lo ? '.lo' : '.hi', e), th: p => $('.th', X.of(p)),
+    call(t) { const c = $('.call', e), w = e.clientWidth || 390; c.textContent = t; c.style.fontSize = Math.min(w * .165, w * .9 / Math.max(3, [...t].length)) + 'px'; c.classList.remove('in'); void c.offsetWidth; if (t) c.classList.add('in'); },
+    note(t) { const n = $('.note', e); n.textContent = t || ''; n.classList.toggle('on', !!t); },
+    put(p, html, c) { const h = X.th(p); h.innerHTML = html; h.className = 'th ' + (c || ''); void h.offsetWidth; h.classList.add('tpop'); },
+    face(p, o) { $('.who', X.of(p)).innerHTML = pic(S.ps[p], o); },
+  };
+  return X;
+}
+const beat = (f, v) => Sfx.tone(f, 0, .12, 'square', v || .05);
+/* 顔合わせ。だれとだれが、何で、いくらを賭けて戦うか */
+async function showVs(f, S) {
+  const st = f.st, X = arena(st, S, 'vs'), big = st.s >= 1200 || st.s >= Math.max(300, Math.min(S.ps[st.p].m, S.ps[st.q].m) * .5);
+  $('.arn', X.e).insertAdjacentHTML('beforeend', `<div class="vsx"><p class="cap">${f.mt === 1 ? 'はち合わせの勝負' : big && st.g !== 'split' ? '大勝負' : '勝負'}</p><div class="vt">${duIc(st.g, 46)}<h3 class="dela">${GAME[st.g][0]}</h3></div><p>${GAME[st.g][1]}</p>${st.v ? priceRow(st, 'sm') : ''}<p class="pt dela">${st.g === 'split' ? '宝箱の中身' : '賭け金'} <span>${yen(st.g === 'split' ? st.s * 2 : st.s)}円</span></p>${st.fr ? `<p><b>${esc(nameOf(st.p))}は、負けても払わない</b></p>` : ''}</div>`);
+  Sfx.drum(); await wait(420); Sfx.don(); buzz(25); if (big) boom('jajaan', .5); await wait(st.v || st.g === 'split' || st.g === 'hit' || st.g === 'head' ? 3300 : 2500); stageOff();
+}
+
+/* 種類ごとの見せ方。終わったら、決め手のひとことを返す */
+const secs = ms => (ms / 1000).toFixed(3) + '秒';
+async function countTo(X, l, dur, f) {                               // 2つの数字を、いっしょに数え上げる。l=[[人, 終わりの値]…]
+  const t0 = performance.now(), D0 = dur * speed(), max = Math.max(...l.map(x => x[1]), 1), stop = {}; let over = false; A.skip = () => { over = true; };
+  await new Promise(ok => { const s = now => { const q = over ? 1 : Math.min(1, (now - t0) / Math.max(1, D0)), v = max * q; l.forEach(([p, z]) => { const e = $('.tm', X.th(p)); if (e) e.textContent = f(Math.min(z, v)); if (v >= z && !stop[p]) { stop[p] = 1; if (e) e.classList.add('dn'); Sfx.don(); } }); if (Math.floor(now / 60) !== Math.floor((now - 16) / 60)) Sfx.tick(); if (q < 1) requestAnimationFrame(s); else { A.skip = null; ok(); } }; requestAnimationFrame(s); if (document.hidden) setTimeout(() => { over = true; A.skip = null; ok(); }, 200); });
+}
+const REV = {
+  async rps(X, f, S) {
+    const st = f.st, { p, q } = st, again = st.n > 0; [p, q].forEach(i => X.put(i, Art.jan(0), 'hd')); X.e.classList.add('pump');
+    X.call(again ? 'あいこで' : 'じゃん'); beat(330); await wait(again ? 620 : 470); if (!again) { X.call('けん'); beat(392); await wait(470); }
+    X.e.classList.remove('pump'); X.put(p, Art.jan(f.A), 'hd'); X.put(q, Art.jan(f.B), 'hd'); X.call(again ? 'しょ!' : 'ぽん!'); Sfx.don(); buzz(25); await wait(950); if (f.w < 0) return '';
+    const [a, b] = f.w === p ? [f.A, f.B] : [f.B, f.A]; return f.on ? '' : `${JAN3[a]}で、${JAN3[b]}に勝った`;
+  },
+  async tag(X, f, S) {
+    const st = f.st, { p, q } = st; await REV.rps(X, f, S); if (f.w < 0) return ''; [[p, f.A], [q, f.B]].forEach(([i, h]) => X.th(i).insertAdjacentHTML('beforeend', `<span class="prc dela">${priceOf(st, h)}</span>`)); Sfx.kin(); await wait(1000);
+    const a = f.w === p ? f.A : f.B; return f.on ? '' : `${JAN3[a]}で勝ったので、賞金は ${yen(f.d)}円`;
+  },
+  async gap(X, f) {
+    const { p, q } = f.st; [p, q].forEach(i => X.put(i, nCard('?', 'bk'), 'nm1')); X.call('せーの'); Sfx.roll(800); await wait(950); [[p, f.A], [q, f.B]].forEach(([i, n]) => X.put(i, nCard(n), 'nm1')); X.call(f.w < 0 ? '' : `${f.A} 対 ${f.B}`); Sfx.don(); buzz(25); await wait(1150);
+    return f.w < 0 ? '' : Math.abs(f.A - f.B) === 1 ? '1ちがいなので、小さいほうの勝ち' : '大きいほうの勝ち';
+  },
+  async hand(X, f, S) {
+    const { p, q } = f.st, fist = (i, o) => `<span class="${i ? '' : 'mir'} ${o || ''}">${o === undefined ? Art.jan(0) : Art.jan(2)}${o === 'gt1' ? `<i>${Art.icon('donguri', 52)}</i>` : ''}<b>${['左', '右'][i]}</b></span>`, two = (l) => X.put(p, l.join(''), 'fst');
+    two([fist(0), fist(1)]); X.call('どっちだ?'); Sfx.roll(700); await wait(1100); X.put(q, `<div class="pl2 dela">${['左', '右'][f.B]}!</div>`); beat(520); await wait(950); X.call('');
+    const o = i => i === f.A ? 'gt1' : 'no'; two([0, 1].map(i => i === f.B ? fist(i, o(i)) : fist(i))); Sfx.don(); buzz(25); X.call(f.A === f.B ? 'あった!' : '空っぽ!'); await wait(950); if (f.A !== f.B) { two([fist(0, o(0)), fist(1, o(1))]); Sfx.pop(); await wait(500); }
+    return f.A === f.B ? `${nameOf(q)}が、かくした手を見ぬいた` : `${nameOf(p)}が、うまくだました`;
+  },
+  async hoi(X, f, S) {
+    const { p, q } = f.st, fc = (l) => `<div class="fc">${Art.hiker(S.ps[q], { head: 1, photo: photoOf(S.ps[q].id), look: l })}</div>`, yb = r => `<div class="yb" style="transform:rotate(${r * 90}deg)">${Art.hand('yubi')}</div>`; X.of(q).classList.add('fce'); X.put(p, yb(0), 'hd0'); X.put(q, fc([0, 0]), 'bgf'); X.e.classList.add('wob');
+    X.call('あっち'); beat(330); await wait(430); X.call('向いて'); beat(392); await wait(430); X.call('ホイ!'); X.e.classList.remove('wob'); const ar = d => `<em class="ar dela" style="--r:${d * 90}deg">▲</em>`; X.put(p, yb(f.A), 'hd0'); X.put(q, fc(LOOK4[f.B]) + ar(f.B), 'bgf'); Sfx.don(); buzz(30); await wait(1250);
+    return f.A === f.B ? `同じ「${WAY4[f.A]}」。${nameOf(q)}が、つられた。賞金は3倍` : `「${WAY4[f.A]}」と「${WAY4[f.B]}」。${nameOf(q)}が、かわした`;
+  },
+  async head(X, f, S) {
+    const st = f.st, { p, q } = st, see = i => A.mode === 'net' ? i !== myP() : S.ps[i].cpu, c = i => st.c[i === p ? 0 : 1], fc = (i, o) => { $('.who', X.of(i)).innerHTML = `<div class="hw">${pic(S.ps[i])}${o ? nCard(c(i)) : nCard('?', 'bk')}</div>`; }; X.e.classList.add('hdc'); [p, q].forEach(i => fc(i, see(i)));
+    X.call('せーの'); Sfx.roll(800); await wait(1050); [[p, f.A], [q, f.B]].forEach(([i, v]) => X.put(i, `<div class="pl2 dela ${v ? 'r' : 'g'}">${v ? '勝負!' : '降りる'}</div>`)); X.call(''); Sfx.don(); buzz(25); await wait(1150);
+    X.call(f.A && f.B ? 'オープン!' : ''); [p, q].forEach(i => fc(i, 1)); Sfx.kin(); await wait(1150); const [a, b] = st.c, win = a > b ? p : q; if (f.w < 0) return ''; const l = f.w === p ? q : p;
+    return f.on ? '' : f.A && f.B ? `${Math.max(a, b)}と${Math.min(a, b)}で、大きいほうの勝ち` : win === l ? `${nameOf(l)}は、降りなければ勝っていた` : `${nameOf(l)}は、降りて正解だった`;
+  },
+  async tap(X, f) {
+    const { p, q } = f.st, l = [[p, f.A], [q, f.B]], bad = v => v >= 5000; l.forEach(([i, v]) => X.put(i, bad(v) ? '<div class="pl2 dela b">お手つき</div>' : '<div class="tm dela">0.000秒</div>', 'nmv')); X.call('速いのは…'); const g = l.filter(x => !bad(x[1])); if (g.length) await countTo(X, g, 1500, secs); else await wait(900); await wait(500);
+    return bad(f.A) || bad(f.B) ? 'あわてて押すと、お手つき' : `${secs(Math.abs(f.A - f.B))}の差`;
+  },
+  async hit(X, f, S) {
+    const st = f.st, { p, q } = st, z = st.h[st.h.length - 1], W = (z[0] + 1) % 3 === z[1] ? p : q, L = W === p ? q : p, of = i => i === p ? f.A : f.B, ok = (i, win) => { const v = win ? of(i) : of(i) - 10000; return v > 0 && v < 5000 ? v : 0; }, tx = (i, win) => { const v = of(i), t = ok(i, win); return t ? secs(t) : v >= 90000 ? 'お手つき' : '押しまちがい'; };
+    [p, q].forEach((i, n) => X.put(i, Art.jan(z[n]), 'hd')); X.call('ぽん!'); Sfx.don(); await wait(900); X.put(W, `<div class="tl hm">${Art.icon('hammer', 110)}</div><div class="tm dela">${tx(W, true)}</div>`, 'nmv'); X.put(L, `<div class="tl">${Art.icon('helmet', 110)}</div><div class="tm dela">${tx(L, false)}</div>`, 'nmv'); X.call('どっちが速い?'); Sfx.roll(800); await wait(1300);
+    if (f.w < 0) return ''; const hit = f.w === W; X.e.classList.add(hit ? 'pok' : 'grd'); X.call(ok(W, true) || ok(L, false) ? (hit ? 'ポカッ!' : '防いだ!') : ''); hit ? Sfx.hit() : Sfx.kin(); buzz(40); await wait(850); const a = ok(W, true), b = ok(L, false); return !a ? `${nameOf(W)}が、${of(W) >= 90000 ? 'お手つきをした' : 'まちがえて「かぶる」を押した'}` : !b ? `${nameOf(L)}が、${of(L) >= 90000 ? 'お手つきをした' : 'まちがえて「たたく」を押した'}` : `${secs(Math.abs(a - b))}の差`;
+  },
+  async sumo(X, f, S) {
+    const { p, q } = f.st, e = X.e; $('.arn', e).insertAdjacentHTML('beforeend', `<div class="ring"><div class="dh"></div>${[X.hi, X.lo].map((i, n) => `<div class="rks r${n}">${pic(S.ps[i])}</div>`).join('')}</div>`); X.e.classList.add('sm'); [p, q].forEach(i => X.put(i, '<div class="tm dela">0回</div>')); X.call('のこった!'); e.classList.add('psh');
+    await countTo(X, [[p, f.A], [q, f.B]], 1500, v => Math.round(v) + '回'); e.classList.remove('psh'); if (f.w >= 0) { $('.ring', e).classList.add(f.w === X.lo ? 'olo' : 'ohi'); X.call('押し出し!'); Sfx.hit(); buzz(40); } await wait(1000); return f.w < 0 ? '' : `${Math.abs(f.A - f.B)}回の差`;
+  },
+  async stop(X, f) {
+    const st = f.st, { p, q } = st, T = st.T, l = [[p, f.A], [q, f.B]], out = v => v > 60000, df = v => Math.abs(v - T * 1000); l.forEach(([i]) => X.put(i, '<div class="tm dela">?.??秒</div>', 'nmv')); X.call(`${T}秒に近いのは?`); Sfx.roll(1000); await wait(1300);
+    for (const [i, v] of l.slice().sort((a, b) => df(b[1]) - df(a[1]))) { X.put(i, `<div class="tm dela dn">${out(v) ? '時間切れ' : (v / 1000).toFixed(2) + '秒'}</div>${out(v) ? '' : `<small>${(df(v) / 1000).toFixed(2)}秒 ${v < T * 1000 ? '早い' : 'おそい'}</small>`}`, 'nmv'); Sfx.don(); await wait(950); } return f.w < 0 ? '' : `ちょうどは ${T}.00秒`;
+  },
+  async num(X, f) {
+    const { p, q } = f.st; [q, p].forEach(i => X.put(i, `<div class="mw"><svg class="pin" viewBox="0 0 38 46"><path d="M19 44 3 14Q3 3 19 3t16 11z" fill="#e5432d" stroke="#15343b" stroke-width="4" stroke-linejoin="round"/></svg>${Art.wheel()}</div>`)); X.call('同時に回せ!');
+    const go = (i, n, ms) => { const w = $('.mw > svg:last-child', X.th(i)); w.style.transition = `transform ${ms * speed()}ms cubic-bezier(.13,.68,.2,1)`; void w.getBoundingClientRect(); w.style.transform = `rotate(${360 * 5 - (n - 1) * 36 + Math.random() * 22 - 11}deg)`; }, first = X.hi, second = X.lo, v = i => i === p ? f.A : f.B;
+    Sfx.roll(1700); go(first, v(first), 2200); go(second, v(second), 3700); await wait(2300); const nm = i => { X.th(i).insertAdjacentHTML('beforeend', `<b class="no dela">${v(i)}</b>`); Sfx.don(); buzz(20); }; nm(first); X.call(v(first) > 7 ? '強い!' : v(first) < 4 ? '小さい!' : ''); await wait(1500); nm(second); X.call(''); await wait(800); return `${Math.max(f.A, f.B)}と${Math.min(f.A, f.B)}で、大きいほうの勝ち`;
+  },
+  async split(X, f, S) {
+    const st = f.st, { p, q } = st, e = X.e; $('.arn', e).insertAdjacentHTML('beforeend', `<div class="box">${Art.icon('chest', 132)}</div>`); [p, q].forEach(i => X.put(i, '<div class="pl2 dela u">?</div>', 'spl')); await wait(700); Sfx.roll(1100); await wait(1300);
+    const sh = (i, v) => { X.put(i, `<div class="pl2 dela ${v ? 'r' : 'g'}">${v ? 'ひとり占め' : '山分け'}</div>`, 'spl'); v ? Sfx.hit() : Sfx.kin(); buzz(25); }; sh(X.hi, X.hi === p ? f.A : f.B); await wait(1100); sh(X.lo, X.lo === p ? f.A : f.B); await wait(900);
+    const both = f.A && f.B; $('.box', e).innerHTML = Art.icon(both ? 'chest' : 'chestop', 132); $('.box', e).classList.add(both ? 'ng' : 'op'); return '';
+  },
+};
+/* 実際にやった勝負は、勝った人の発表だけ */
+E.REAL.forEach(g => { REV[g] = async (X, f) => { X.call('勝ったのは…'); Sfx.roll(900); await wait(1150); return g === 'jtag' ? `${JAN3[f.st.v.indexOf(f.m)]}で勝ったので、賞金は ${yen(f.d)}円` : ''; }; });
+
+function coins(X, from, n) { const a = $('.arn', X.e); for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'coin ' + (from === X.lo ? 'up' : 'dn'); c.style.cssText = `animation-delay:calc(${(i * .07).toFixed(2)}s * var(--k));--j:${(Math.random() * 60 - 30).toFixed(0)}px`; c.innerHTML = Art.icon('pay', 34); a.append(c); } for (let i = 0; i < Math.min(n, 6); i++) Sfx.tone(988 + i * 60, .35 * speed() + i * .07, .1, 'square', .035); }
+const moneyAt = (X, f, l) => l.forEach(p => { const d = sumOf(f.ds, p), e = $('.mo', X.of(p)); if (!d) return; e.className = 'mo dela on ' + (d < 0 ? 'neg' : 'pos'); e.innerHTML = `<span data-cu="${d}"></span>`; countUp(e, null, 0); });
+/* 勝ち名乗り */
+async function duelWin(X, f, S, say) {
+  const st = f.st, w = f.w, l = w === st.p ? st.q : st.p; X.of(w).classList.add('win'); X.of(l).classList.add('lose'); if (!X.e.classList.contains('hdc')) X.face(l, { sad: 1 }); X.call(nameOf(w) + 'の勝ち!'); Sfx.don(); boom('jajaan', .7); buzz([40, 40, 90]);
+  X.note(f.on ? '引き分けだったが、赤おにの力で勝ちになった' : f.oni ? '赤おにの力で、もらう額が2倍' : sumOf(f.ds, w) > f.d && E.ab(S.ps[w]) === 'game' ? 'プロゲーマーなので、賞金が2倍' : say || ''); await wait(700); const pays = f.ds.some(x => x[1] < 0); if (pays) coins(X, l, 9); else if (st.fr && l === st.p) X.note('道場破りなので、負けても払わない'); await wait(pays ? 500 : 0); moneyAt(X, f, [st.p, st.q]); applyDs(f.ds); await wait(2500); stageOff();
+}
+async function showFight(f, S) {
+  const st = f.st, X = arena(st, S); if (['sumo', 'tap', 'hit'].includes(st.g)) A.cardAt += 1500; const say = await REV[st.g](X, f, S);      // 連打の続きで、演出を飛ばさないようにする
+  if (st.g === 'split') {
+    const both = f.A && f.B, w = f.w; if (w >= 0) { X.of(w).classList.add('win'); X.of(w === st.p ? st.q : st.p).classList.add('lose'); X.face(w === st.p ? st.q : st.p, { sad: 1 }); X.call('ひとり占め!'); boom('jajaan', .7); X.note(nameOf(w) + 'が、全部持っていった'); } else if (both) { [st.p, st.q].forEach(i => { X.of(i).classList.add('lose'); X.face(i, { sad: 1 }); }); X.call('よくばりすぎ!'); Sfx.bad(); X.note('番人におこられて、ふたりとも払う'); } else { [st.p, st.q].forEach(i => X.of(i).classList.add('win')); X.call('仲よく山分け!'); boom('cheer', .6); X.note('信じ合った、ふたりの勝ち'); }
+    Sfx.don(); buzz([40, 40, 60]); await wait(500); moneyAt(X, f, [st.p, st.q]); applyDs(f.ds); await wait(2900); return stageOff();
+  }
+  if (f.w >= 0) return duelWin(X, f, S, say);
+  const aiko = st.g === 'rps' || st.g === 'tag'; X.call(st.n ? (aiko ? 'また、あいこ!' : 'また、引き分け!') : aiko ? 'あいこ!' : '引き分け!'); Sfx.don(); buzz([20, 30, 20]);      // 引き分け。賭け金が上がって、もう1回
+  if (f.end) { X.note('これで3回目。決着は、ルーレットで!'); boom('fue', .5); await wait(2100); } else { X.note(f.s > st.s ? `賭け金アップ! ${yen(st.s)} → ${yen(f.s)}円で、もう1回` : 'もう1回!'); if (f.s > st.s) { const t = $('.ttl span', X.e); await wait(600); t.textContent = yen(f.s) + '円'; t.classList.add('upp'); Sfx.coin(); } await wait(1500); } stageOff();
+}
+
+/* ---------- 決着のルーレット ----------
+   輪は、ふたりの色で半分ずつ。針が指している色の人が光る。最後は、色の境目の近くで止まる */
+async function wheel2(box, c0, c1, k, on) {                          // k=0なら c0、1なら c1 の色で止まる
+  const n = 1 + k + 2 * Math.floor(Math.random() * 5), cols = [...Array(10)].map((_, i) => i % 2 ? c1 : c0);
+  box.innerHTML = `<svg class="pin" viewBox="0 0 38 46"><path d="M19 44 3 14Q3 3 19 3t16 11z" fill="#e5432d" stroke="#15343b" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="14" r="5" fill="#fff"/></svg>${Art.wheel(Array(10).fill(''), cols)}`;
+  const disc = $('#disc', box), pin = $('.pin', box), end = 360 * 7 - (n - 1) * 36 + (Math.random() < .5 ? -1 : 1) * (11.5 + Math.random() * 4), dur = reduce ? 1 : 5600 * speed();
+  await new Promise(ok => {
+    const t0 = performance.now(); let last = -1, over = false; A.skip = () => { over = true; };
+    const f = now => { const x = over ? 1 : Math.min(1, (now - t0) / dur), a = end * (1 - Math.pow(1 - x, 3.3)), s = ((Math.round(-a / 36) % 10) + 10) % 10; disc.setAttribute('transform', `rotate(${a})`); if (s !== last) { last = s; on(s % 2); if (speed() > .25) { Sfx.tick(); if (x > .72) { Sfx.tone(300 + (s % 2) * 90, 0, .08, 'triangle', .08); buzz(8); } } pin.style.transform = 'rotate(-14deg)'; } else pin.style.transform = ''; if (x < 1) requestAnimationFrame(f); else { A.skip = null; ok(); } };
+    requestAnimationFrame(f); if (document.hidden) setTimeout(() => { over = true; A.skip = null; ok(); }, 250);
+  });
+  on(k); box.classList.add('stp'); Sfx.don(); buzz(40);
+}
+async function showLast(f, S) {
+  const st = f.st, X = arena(st, S, 'last'), c = i => Art.COLORS[S.ps[i].c], a = $('.arn', X.e); X.call('決着の'); beat(262, .07); await wait(700); X.call('ルーレット!'); Sfx.don(); boom('fue', .5); X.note(`${nameOf(st.p)}の色か、${nameOf(st.q)}の色か`); await wait(1300); X.call(''); X.note('');
+  a.insertAdjacentHTML('beforeend', '<div class="lw"></div>'); const w = $('.lw', a); await wait(260); await wheel2(w, c(st.p), c(st.q), f.w === st.p ? 0 : 1, k => { [st.p, st.q].forEach((i, j) => { X.of(i).classList.toggle('lit', j === k); X.of(i).classList.toggle('dim', j !== k); }); }); await wait(900);
+  [st.p, st.q].forEach(i => X.of(i).classList.remove('lit', 'dim')); w.remove(); await duelWin(X, f, S, '3回の引き分けのすえに、決着');
+}
+</script>
+<script>
+/* ============================================================
    intro.js  山全体を見せる画面
    ・始まりの演出: 全体を映す → 山頂へ寄る → ふもとまで下りる
    ・「地図」ボタン: 全体と、みんなの居場所
@@ -3265,15 +3682,15 @@ const cardText = (S, p, id) => E.scale((D.cards[id] || D.skills[id]).t, S && p >
 const canTry = () => { const S = A.V; return A.mode === 'one' && A.scr === 'game' && !A.playing && S && S.step && S.step.k === 'turn' && !S.ps[S.step.p].cpu; };
 function book(tab) {
   Book.tab = tab || Book.tab; const t = Book.tab, S = A.scr === 'game' ? A.V : null, ok = canTry(), p = ok ? S.step.p : -1;
-  const row = (ic, n, d, tag, col, g, x, bt) => `<div class="bk">${Art.icon(ic, 40)}<div><b>${esc(n)}</b>${tag ? `<i style="background:${col}">${tag}</i>` : ''}<span>${esc(d)}</span></div>${ok && g ? `<button data-a="dbg" data-g="${g}" data-x="${x}">${bt}</button>` : ''}</div>`;
+  const row = (ic, n, d, tag, col, g, x, bt) => `<div class="bk">${ic[0] === '<' ? ic : Art.icon(ic, 40)}<div><b>${esc(n)}</b>${tag ? `<i style="background:${col}">${tag}</i>` : ''}<span>${esc(d)}</span></div>${ok && g ? `<button data-a="dbg" data-g="${g}" data-x="${x}">${bt}</button>` : ''}</div>`;
   const T = [['card', 'カード'], ['skill', '特技'], ['item', '拾い物'], ['god', '守り神'], ['play', '遊び'], ['job', '仕事'], ['home', '家'], ['node', 'マス']]; let h = '', lead = '';
   if (t === 'card') { lead = `${Object.keys(D.cards).length}種類。手札は${E.HAND}枚まで。自分の番に、1枚だけ使える。金額は、先へ進むほど大きくなる。`; h = Object.keys(D.kinds).map(k => Object.entries(D.cards).filter(([, c]) => c.k === k).map(([id, c]) => row(id, c.n, cardText(S, p, id) + (c.x === '-' ? '(持っているだけで効く)' : ''), D.kinds[k][0], D.kinds[k][1], 'card', id, 'もらう')).join('')).join(''); }
   if (t === 'skill') { lead = `${Object.keys(D.skills).length}種類。始めに3つの中から1つ選ぶ。使うと、しばらく休みが必要。`; h = Object.entries(D.skills).map(([id, c]) => row(skIcon(id), c.n, cardText(S, p, id), c.c + '番ごと', '#ffe08a', 'skill', id, '変える')).join(''); }
   if (t === 'item') { lead = `${D.items.length}種類。自分の番に1回だけ使える。使わずに山頂まで持っていくと、鑑定でお金になる(値段は運で決まる)。`; h = D.items.map((c, i) => row(c[2], c[0], '使うと: ' + cardText(S, p, c[2]), D.kinds[D.cards[c[2]].k][0], D.kinds[D.cards[c[2]].k][1], 'item', i, 'もらう')).join(''); }
   if (t === 'god') { lead = `${Object.keys(D.gods).length}柱。ほこらのマス、一番乗りの旗、カード「神頼み」、ニュースで、くじを引くようにやってくる。1柱がつくのは1人だけ。ほかの人のところにいるときに呼ばれると、そちらへ移る。`; h = Object.entries(D.gods).map(([id, c]) => row(id, c.n, godText(S, p, id) + `。「${c.s}」`, c.c + '番', '#ffe08a', 'god', id, 'よぶ')).join(''); }
   if (t === 'play') {
-    const sec = (n, l) => `<p class="sub"><b>${n}</b></p>` + l; lead = 'カジノのマスでは、8つのうち4つが開いている。賭けられるのは、持っているお金まで。';
-    h = sec('カジノ', E.CASINO.map(k => row(k, CASINO[k][0], CASINO[k][1], '', '', 'cas', k, '遊ぶ')).join('')) + sec('ふたりの勝負', ['rps', 'hand', 'gap', 'tap', 'num'].map(k => row('duel', GAME[k][0], GAME[k][1], '', '', '')).join('')) + sec('チーム対決(4人以上)', ['trps', 'tug', 'ttap'].map(k => row('team', D.group[k].n.replace('チーム対決・', ''), D.group[k].d, '', '', S && S.ps.length >= 4 ? 'grp' : '', k, '遊ぶ')).join('')) + sec('全員の駆け引き', ['few', 'same', 'uniq', 'pot', 'bid', 'who', 'tap'].map(k => row('prize', D.group[k].n, D.group[k].d, '', '', '')).join(''));
+    const sec = (n, l) => `<p class="sub"><b>${n}</b></p>` + l; lead = '勝負は、いどむ人が3つの中から選ぶ。カジノのマスでは、8つのうち4つが開いている。'; const ot = ok ? S.ps.filter((_, i) => i !== p) : [], cpu = ot.some(P => P.cpu), hum = ot.some(P => !P.cpu), du = l => l.map(k => row(duIc(k, 40), GAME[k][0], GAME[k][1], '', '', (E.REAL.includes(k) ? hum : cpu || (hum && E.DR.includes(k))) ? 'duel' : '', k, '遊ぶ')).join('');
+    h = sec('ふたりの勝負', du(E.DU) + row('rou', '決着のルーレット', `引き分けが${E.AIKO}回続いたときだけ回す。輪はふたりの色で半分ずつ。止まった色の人が勝つ。`, '', '', ok ? 'last' : '', 1, '見る')) + sec('スマホ1台を囲んでいるときの、人どうしの勝負', du(E.REAL)) + sec('カジノ', E.CASINO.map(k => row(k, CASINO[k][0], CASINO[k][1], '', '', 'cas', k, '遊ぶ')).join('')) + sec('チーム対決(4人以上)', ['trps', 'tug', 'ttap'].map(k => row('team', D.group[k].n.replace('チーム対決・', ''), D.group[k].d, '', '', S && S.ps.length >= 4 ? 'grp' : '', k, '遊ぶ')).join('')) + sec('全員の駆け引き', ['few', 'same', 'uniq', 'pot', 'bid', 'who', 'tap'].map(k => row('prize', D.group[k].n, D.group[k].d, '', '', '')).join(''));
   }
   if (t === 'job') { lead = `${Object.keys(D.jobs).length}種類。給料の高い仕事は、分かれ道で学ぶほうを選ぶと出やすい。給料日に昇給すると、1回で2割くらいふえる。`; h = Object.values(D.jobs).map(j => row('job', j.n, j.t, j.a === 'roll' ? '目×60万' : j.a === 'boss' ? '目しだい' : E.comma(j.p) + '万', j.hi ? '#dcc8f2' : '#e3ecef')).join(''); }
   if (t === 'home') { lead = '山頂で売るときの値段は、ルーレットで決まる。'; h = Object.values(D.homes).map(x => row('home', x.n, x.t + D.homeKind[x.k] + '。', E.comma(x.p) + '万', '#e3ecef')).join(''); }
@@ -3299,7 +3716,7 @@ const yenS = n => Math.abs(n) >= 10000 ? (n < 0 ? '−' : '') + (Math.abs(n) / 1
 const sgn = n => (n < 0 ? '−' : '＋') + yen(Math.abs(n));
 const inClaude = /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname) || 'claude' in window;
 const canNet = !inClaude && !!(window.crypto && crypto.subtle) && 'WebSocket' in window;
-const VERSION = '3.0';                                              // 表紙と「遊び方」に出す版の番号
+const VERSION = '3.1';                                              // 表紙と「遊び方」に出す版の番号
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newId = () => 'u' + Math.random().toString(36).slice(2, 10);
 const clean = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
@@ -3385,7 +3802,7 @@ function lobby() {
   members();
 }
 /* 1ゲームの目安(分)。h=人 c=CPU。自動対戦の結果と、画面の再生時間から出した(test/time.js)。[演出の固定, 1人ごと, 考える時間の固定, 1人ごと] */
-const minutes = (h, c, len) => { const [a, b, a2, b2] = { s: [1.8, 2.9, -.25, 3.1], m: [2.1, 3.9, -.55, 4.4], l: [2.6, 5.15, -.9, 5.75], x: [3, 7.8, -1.3, 8.6] }[len], net = A.mode === 'net' && A.room; return Math.round(SPEED[pace()][1] * (a + b * (h + c * (net ? 1 : .55))) + a2 + b2 * (h + c * .1)); };
+const minutes = (h, c, len) => { const [a, b, a2, b2] = { s: [1.8, 2.95, -.5, 3.2], m: [1.8, 4.05, -.9, 4.55], l: [2.7, 5.3, -.8, 5.9], x: [3.3, 8, -1, 8.8] }[len], net = A.mode === 'net' && A.room; return Math.round(SPEED[pace()][1] * (a + b * (h + c * (net ? 1 : .55))) + a2 + b2 * (h + c * .1)); };
 function onSpeed(x) { A.set.sp = x; LS.set('set', A.set); if (A.scr === 'setup' && A.room && A.room.S) lobby(); else if (A.scr === 'game') toast('速さが「' + SPEED[x][0] + '」になりました', 1600); }
 function rules(S, ro) {
   const net = A.mode === 'net' && A.room, h = net ? Math.min(8, A.room.list().length) : (A.seats || []).filter(P => !P.cpu).length, c = net ? Math.min(8 - h, S.cpu) : (A.seats || []).length - h, d = ro ? 'disabled' : '', pace = () => net ? A.room.sp.x : A.set.sp;
@@ -3463,7 +3880,7 @@ function enter(S) {
   go('game'); A.V = S; const M = Art.map(S); A.M = M;
   if (A.mapKey !== S.bs + S.len) { A.mapKey = S.bs + S.len; $('#land').innerHTML = M.svg + '<div id="pcs"></div>'; }
   const fresh = S.fx.some(f => f.k === 'open'); A.m = S.ps.map(P => fresh ? 200 : P.m); A.at = S.ps.map(P => fresh ? 0 : P.at);
-  head(); drawPieces(); drawChips(); placeAll(); drawTraps(S); if (fresh) drawFlags({ ...S, fl: {} }); else { drawFlags(S); drawGods(S); } cam(S.step && S.step.p !== undefined ? S.step.p : 0, true); $('#dock').innerHTML = ''; stageOff(); Bridge.key = Race.key = Tug.key = 0;
+  head(); drawPieces(); drawChips(); placeAll(); drawTraps(S); if (fresh) drawFlags({ ...S, fl: {} }); else { drawFlags(S); drawGods(S); } cam(S.step && S.step.p !== undefined ? S.step.p : 0, true); $('#dock').innerHTML = ''; stageOff(); Bridge.key = Race.key = Tug.key = Sumo.key = Live.key = 0;
   clearTimeout(A.bk); A.bk = setTimeout(() => ['fall', 'kira', 'jajaan', 'cheer', 'fue', 'thunder'].reduce((q, id) => q.then(() => Pads.bake(id)).then(() => new Promise(r => setTimeout(r, 60))), Promise.resolve()), 12000);      // ゲーム中に使う音を、始まりの演出が終わったころに作っておく
 }
 /* 上の段: メニュー、進み具合の線(ふもと→山頂に、みんなの顔が並ぶ)、地図、コメント */
@@ -3563,7 +3980,7 @@ async function spin(n, cap, big, o = {}) {
 async function play(S) {
   const W = A.V; A.N = S;
   const p = W.step ? W.step.p : undefined, cpu = A.mode === 'one' && p !== undefined && W.ps[p].cpu;
-  for (const f of S.fx) { const g = FX[f.k]; A.fx = f.k; A.cpuTurn = cpu && !(f.q !== undefined && !S.ps[f.q].cpu); if (g) await g(f, S, W); }      // CPUの番でも、人がやられたときは、ゆっくり見せる
+  for (const f of S.fx) { const g = FX[f.k]; A.fx = f.k; const t = f.q !== undefined ? f.q : f.st ? f.st.q : undefined; A.cpuTurn = cpu && !(t !== undefined && !S.ps[t].cpu); if (g) await g(f, S, W); }      // CPUの番でも、人がやられたときは、ゆっくり見せる
   A.fx = ''; A.cpuTurn = false;
 }
 const nameOf = p => A.V.ps[p].nm;
@@ -3630,12 +4047,7 @@ const FX = {
   async pass(f) { toast(nameOf(f.p) + 'は、賭けずに帰った', 1300); await wait(700); },
   async join(f) { toast(Object.keys(f.j).length + '人が、つり橋の前に立った', 1200); await wait(600); },
   dice: showDice, hilo: showHilo, cross: showCross,
-  async vs(f, S) { const s = f.st; await show(card({ p: s.p, q: s.q, vi: 'duel', tone: 'red', cap: f.mt ? 'はち合わせの勝負' : '勝負', h: GAME[s.g][0], b: GAME[s.g][1], html: `<p><b>負けたほうが ${E.comma(s.s)}万円を払う${s.fr ? `(${esc(nameOf(s.p))}は、負けても払わない)` : ''}</b></p>` }), 2500, 'drum'); },
-  async fight(f, S) {
-    const s = f.st, say = v => s.g === 'rps' ? ['グー', 'チョキ', 'パー'][v] : s.g === 'hand' ? ['左手', '右手'][v] : s.g === 'real' ? (v ? '勝ち' : '負け') : s.g === 'tap' ? (v >= 5000 ? 'お手つき' : (v / 1000).toFixed(3) + '秒') : v;
-    const win = f.w >= 0 ? f.w : null, l = win === s.p ? s.q : s.p;
-    await show(card({ p: win === null ? s.p : win, q: win === null ? s.q : l, qs: 1, tone: 'red', cap: GAME[s.g][0], h: win === null ? '引き分け。もう1回' : nameOf(win) + 'の勝ち', b: f.on ? '引き分けだったが、赤おにの力で勝ちになった。' : f.oni ? '赤おにの力で、もらう額が2倍。' : s.g === 'hand' ? `${nameOf(s.p)}は${say(f.A)}にかくして、${nameOf(s.q)}は${say(f.B)}を選んだ。` : '', html: s.g === 'hand' ? '' : `<div class="row num" style="font-size:26px;text-align:center"><span>${say(win === null || win === s.p ? f.A : f.B)}</span><span class="fix">対</span><span>${say(win === null || win === s.p ? f.B : f.A)}</span></div>`, ds: f.ds }), win === null ? 2300 : 4300, win === null ? 'pop' : 'jajaan', '', f.ds);
-  },
+  vs: showVs, fight: showFight, last: showLast,
   async clap(f, S) { Sfx.clap(5); await show(card({ p: f.p, ic: 'talk', tone: 'good', cap: 'お題', h: Object.keys(f.a).length ? `拍手が${f.sum}回分` : '大きな拍手', b: D.talk[f.e], ds: f.ds }), 3500, 'good', '', f.ds); },
   async peak(f) { if (f.x === 0) await wheelMoney(f.n, [...Array(10)].map((_, i) => (i + 1) * E.WORK), nameOf(f.p) + 'は、山頂の売店で働く'); const q = f.q; const t = f.x === 0 ? ['売店で働いた', `目は${f.n}。登ってくる人に、甘酒を売った。`, 'food'] : f.x === 1 ? ['声援を送った', `${nameOf(q)}は、次に3マス多く進む。`, 'talk'] : ['小石を落とした', f.g ? nameOf(q) + 'には当たらなかった。' : `${nameOf(q)}が2マスもどる。`, 'bad']; await show(card({ p: f.p, q, vs: '→', ic: t[2], tone: f.x === 2 ? 'red' : 'leaf', cap: '山頂', h: t[0], b: t[1], ds: f.ds }), 2700, f.x === 2 ? 'hit' : 'coin', '', f.ds); },
   async news(f, S) { head(); const [h, b, ic] = D.news[f.i]; if (f.sp) await wheelMoney(f.sp.n, f.sp.v, 'ニュース「' + h + '」'); await show(card({ ic, tone: 'plain', cap: (S.round) + '周目の終わり・ニュース', h, b: E.scale(b, f.f) + (f.n ? f.n + '。' : ''), html: (f.go >= 0 ? `<p><b>選ばれたのは、${esc(S.ps[f.go].nm)}</b></p>` : '') + `<div class="mini">${f.ds.map(([q, d]) => `<span class="${d < 0 ? 'neg' : 'pos'}">${ava(S.ps[q])}${sgn(d)}</span>`).join('')}</div>` }), f.go >= 0 ? 2800 : 4600, 'turn', '', f.ds); },
@@ -3654,7 +4066,6 @@ async function hitCard(f, S, cap) {
   if (f.c === 'swap' && !f.off) { const e = [f.p, f.q].map(p => $(`.pc[data-p="${p}"]`)); e.forEach(x => { x.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)'; }); [A.at[f.p], A.at[f.q]] = [A.at[f.q], A.at[f.p]]; placeAll(f.p); drawWay(); cam(f.p); Sfx.pop(); await wait(900); e.forEach(x => { x.style.transition = ''; }); }
 }
 const FORK = [[['まっすぐ働く', '短い道。早く就職して給料をもらう'], ['もう少し学ぶ', '学費 −150万。遠回りだが、いい仕事に出会いやすい']], [['尾根道', '長くて安全。給料日や家族のマスがある'], ['谷の近道', '短くて危険。カジノと拾い物がある']]];
-const GAME = { hand: ['どっちの手', 'いどんだ人が、どんぐりを左右どちらかの手にかくす。相手が当てれば、相手の勝ち。声に出して、だまし合おう。'], real: ['本物のじゃんけん', 'スマホを置いて、ふたりでじゃんけんをする。'], num: ['ルーレット対決', '大きい目を出したほうが勝ち。'], rps: ['じゃんけん', '出す手を、それぞれのスマホで選ぶ。選ぶ前に、話して読み合おう。'], tap: ['早押し', '画面が赤くなったら、すぐ押す。速いほうが勝ち。'], gap: ['数字の読み合い', '1〜5を選び、大きいほうが勝ち。ただし1ちがいなら、小さいほうが勝つ。'] };
 function groupCard(f, S) {
   const g = f.st.g, G = D.group[g], heads = l => `<div class="mini">${l.map(p => `<span class="${f.win.includes(p) ? 'pos' : ''}">${ava(S.ps[p])}${esc(S.ps[p].nm)}</span>`).join('') || '<span style="padding-left:9px">だれもいない</span>'}</div>`, all = S.ps.map((_, i) => i);
   let h = '', t = '';
@@ -3721,8 +4132,8 @@ function step() {
     case 'home': open(owner(S, p) + `<h2>どの家に住む?</h2><p class="sub">山頂に着いたら売れる。いくらで売れるかは、ルーレットしだい。</p><div class="opts">${st.o.map((k, i) => { const h = D.homes[k], c = h.p * (E.ab(P) === 'arch' ? .5 : 1); return opt({ x: i, b: h.n, s: h.t + D.homeKind[h.k] + '。', r: E.comma(c) + '万', dis: P.m - c < -1500, mute }); }).join('')}${opt({ x: -1, b: '家を借りる', s: '買わずに、身軽に暮らす。', r: '0', mute })}</div>${P.m < 1000 ? '<p class="sub">1,500万円までなら、借金をして買えます。給料日ごとに1割の利子がつきます。</p>' : ''}` + tail); break;
     case 'pick': { const q = D.pick[st.e[0]][st.e[1]], f = E.RATE[st.e[0]]; open(owner(S, p) + `<div class="row"><h2>${esc(E.scale(q.h, f))}</h2><div class="fix">${Art.icon(q.ic, 54)}</div></div><div class="opts">${q.o.map((o, i) => opt({ x: i, b: E.scale(o[0], f), s: E.scale(o[1], f), mute })).join('')}</div>` + tail); break; }
     case 'tease': { const t = E.TEASE[st.e]; open(owner(S, p) + `<h2>${t.t}</h2><p>${t.s(E.comma(st.d))}。だれにする?</p>${me ? people(st.o, 'choose') : tail}`); break; }
-    case 'duel': if (me) duelSheet(S, p); else open(owner(S, p) + `<h2>${st.mt ? 'はち合わせの勝負。' : ''}${GAME[st.g][0]}</h2><p>${GAME[st.g][1]}</p>` + tail); break;
-    case 'raise': { const F = st.f, dbl = F.s * 2; open(owner(S, p) + `<div class="fh">${ava(S.ps[F.p])}<b class="nm">${esc(nameOf(F.p))}</b><span>から</span><b class="dela">${yen(F.s)}円</b></div><h2>${GAME[F.g][0]}をいどまれた</h2><p>${GAME[F.g][1]}</p><p class="sub">いまの所持金: ${esc(nameOf(F.p))} ${yen(S.ps[F.p].m)}円、${esc(P.nm)} ${yen(P.m)}円</p><div class="opts two">${opt({ x: 0, b: '受けて立つ', s: `${yen(F.s)}円のまま`, mute })}${opt({ x: 1, b: '倍にする', s: `${yen(dbl)}円の勝負`, cls: 'hot', mute })}</div>` + tail); break; }
+    case 'duel': if (me) duelSheet(S, p); else open(owner(S, p) + `<h2>${st.mt === 1 ? 'はち合わせの勝負' : '勝負の相手を、さがしている'}</h2><p>次の3つから、勝負のしかたを選ぶ。</p><div class="dg3">${st.gs.map(g => `<span>${duIc(g, 40)}<b>${GAME[g][0]}</b></span>`).join('')}</div>` + tail); break;
+    case 'raise': { const F = st.f, dbl = F.s * 2, wn = wageNote(F.g, F.s, F); open(owner(S, p) + `<div class="fh">${ava(S.ps[F.p])}<b class="nm">${esc(nameOf(F.p))}</b><span>から</span><b class="dela">${yen(F.s)}円</b></div><div class="row"><h2>${GAME[F.g][0]}をいどまれた</h2><div class="fix">${duIc(F.g, 46)}</div></div><p>${GAME[F.g][1]}</p>${F.v ? priceRow(F, 'sm') : wn ? `<p class="wn">${wn}</p>` : ''}<p class="sub">いまの所持金: ${esc(nameOf(F.p))} ${yen(S.ps[F.p].m)}円、${esc(P.nm)} ${yen(P.m)}円</p><div class="opts two">${opt({ x: 0, b: '受けて立つ', s: `${yen(F.s)}円のまま`, mute })}${opt({ x: 1, b: '倍にする', s: `${yen(dbl)}円の勝負`, cls: 'hot', mute })}</div>` + tail); break; }
     case 'bj': open(owner(S, p) + `<h2>もう1枚、引く?</h2><div class="bjs small">${bjRow('支配人', st.d.map(x => pcd(x)).join('') + pcd('?', 'back'), E.sum21(st.d))}${bjRow('自分', st.h.map(x => pcd(x)).join(''), E.sum21(st.h))}</div><p class="sub">賭けたのは ${yen(st.bet)}円。21をこえたら負け。Aは、1と11の好きなほうで数える。</p><div class="opts two">${opt({ x: 1, b: 'もう1枚', mute })}${opt({ x: 0, b: 'ここで止める', s: `${E.sum21(st.h)}で勝負`, mute })}</div>` + tail); break;
     case 'talk': open(owner(S, p) + `<p class="sub"><b>お題</b></p><h2 style="font-size:25px">${esc(D.talk[st.e])}</h2>` + (!me ? `<p><b>${esc(P.nm)}の話を聞きましょう。</b>終わったら、拍手で採点します。</p>` : S.gm === 'one' ? `<p>話し終わったら、みんなの拍手の大きさを選んでください。</p><div class="opts">${['小さめの拍手', 'ふつうの拍手', '大きな拍手'].map((t, i) => opt({ a: 'done', x: i + 1, b: t })).join('')}</div>` : `<p>声に出して答えてください。みんなの拍手が賞金になります。</p><button class="btn" data-a="done" data-x="0">話し終わった</button>`)); break;
     case 'peak': { const live = E.others(S, p).filter(q => !S.ps[q].goal); open(owner(S, p) + `<h2>山頂から、何をする?</h2><div class="opts">${opt({ x: 0, b: '売店で働く', s: `ルーレットの目×${E.WORK}万円をもらう`, ic: 'food', mute })}${opt({ x: 3, b: 'カジノで遊ぶ', s: P.gb ? 'もう行った(1人1回だけ)' : !E.canBet(S, p) ? '賭けるお金が足りない' : '山頂では、1人1回だけ', ic: 'bet', dis: P.gb || !E.canBet(S, p), mute })}${opt({ a: 'peak', x: 1, b: '声援を送る', s: '選んだ人が、次に3マス多く進む。ふたりとも＋100万', ic: 'talk', dis: !live.length, mute })}${opt({ a: 'peak', x: 2, b: '小石を落とす', s: '選んだ人を2マスもどす。自分は＋100万', ic: 'bad', dis: !live.length, mute })}</div>` + tail); break; }
@@ -3744,13 +4155,6 @@ function casinoSheet(S, p, g) {
         : `<p class="sub">${how}</p>${money}${go(g === 'chin' ? 'さいころをふる' : g === 'slot' ? '回す' : '始める')}`);
   sheet(owner(S, p) + body + (g ? '<button class="btn w s" data-a="casg" data-x="">ほかのゲームにする</button>' : ''), 'step');
 }
-/* 勝負の相手と、賭け金を決める */
-function duelSheet(S, p) {
-  const st = S.step, d = A.du && A.du.v === S.v ? A.du : (A.du = { v: S.v, q: st.o.length === 1 ? st.o[0] : -1, s: 1 }), l = d.q >= 0 ? E.bets(S, p, d.q) : [.5, 1, 2, 4].map((x, i) => [['少し', 'ふつう', '大きく', '特大'][i], E.r10(st.s * x), st.fr && i !== 1 ? 1 : 0]); while (d.s > 0 && l[d.s][2]) d.s--; if (st.fr) d.s = 1;
-  const tm = !st.mt && !st.fr && S.ps.length >= 4 && (S.gm !== 'one' || S.ps.filter(P => !P.cpu).length >= 2), name = st.g === 'real' && d.q >= 0 && S.ps[d.q].cpu ? 'num' : st.g;
-  sheet(owner(S, p) + `<div class="row"><h2>${st.mt ? 'はち合わせの勝負。' : ''}${GAME[name][0]}</h2><div class="fix">${Art.icon('duel', 50)}</div></div><p>${GAME[name][1]}</p>${st.fr ? '<p><b>道場破りなので、負けても払わない。賭け金は「ふつう」だけ。</b></p>' : ''}<p class="sub"><b>${st.o.length > 1 ? 'だれに挑む?' : '相手'}</b></p>${people(st.o, 'duq').replace(new RegExp(`(data-a="duq" data-x="${d.q}")`), '$1 class="on"')}
-    <p class="sub"><b>賭け金(負けたほうが払う)</b></p><div class="seg stk">${l.map(([n, v, no], i) => `<button data-a="dus" data-x="${i}" class="${i === d.s ? 'on' : ''}" ${no ? 'disabled' : ''}>${n}<small>${yen(v)}</small></button>`).join('')}</div><button class="btn" data-a="dugo" ${d.q < 0 ? 'disabled' : ''}>${d.q < 0 ? '相手を選んでください' : esc(nameOf(d.q)) + 'に、勝負をいどむ'}</button>${tm ? `<button class="btn y s" data-a="duteam">2チームに分かれて、全員で対決する</button><p class="sub">チーム対決では、負けたチームが1人 ${yen(l[Math.min(2, d.s)][1])}円を払う。</p>` : ''}`, 'step');
-}
 /* 次の目の予想。一度選ぶと、変えるまで続く。同じボタンをもう一度押すと、やめる */
 const guessHtml = S => { const p = myP(); if (A.mode !== 'net' || p < 0) return ''; const b = A.room.me.gs, on = b === 0 || b === 1; return `<div class="guess"><span>${on ? '予想は、このまま続く' : '次の目を予想'}<br>当たるたびに＋${E.guess(S)}万</span><button data-a="guess" data-x="0" class="${b === 0 ? 'on' : ''}">1〜5</button><button data-a="guess" data-x="1" class="${b === 1 ? 'on' : ''}">6〜10</button></div>`; };
 
@@ -3761,19 +4165,19 @@ function ask() {
   dock(`<div class="hd2"><div class="t">${st.k === 'group' ? D.group[st.g].n : st.k === 'draft' ? '特技を選ぶ' : st.k === 'cross' ? 'つり橋わたり' : st.k === 'cheer' ? '山の動物レース' : st.k === 'clap' ? 'お題の採点' : GAME[st.g][0]}<small>${st.p === undefined ? (st.by !== undefined ? esc(nameOf(st.by)) + 'がさそった。全員参加' : '全員参加') : esc(nameOf(st.p)) + (st.q !== undefined ? ' 対 ' + esc(nameOf(st.q)) : '')}</small></div></div>${talkBar()}`);
   talkNeed(mine.some(q => !(A.room.inp.v === S.v && A.room.inp.x[q] !== undefined)));
   if (st.k === 'cross') return bridgeRun(S); if (st.k === 'cheer') return raceRun(S); if (st.g === 'tug') return tugRun(S, mine);
-  Sfx.turn(); if (st.g === 'real' || st.g === 'trep') return realSheet(S, st); if (mine.length > 1 && st.k === 'group') return together(S, st, mine);
-  const inp = A.room.inp.v === S.v ? A.room.inp.x : {}, p = mine.find(q => inp[q] === undefined), clock = A.mode === 'net' ? '<div class="clock"><i style="width:100%"></i></div><p class="tmr"></p>' : '', head = st.k === 'fight' ? `<div class="fh">${ava(S.ps[st.p])}<b class="nm">${esc(nameOf(st.p))}</b><span class="dela">${yen(st.s)}円</span><b class="nm">${esc(nameOf(st.q))}</b>${ava(S.ps[st.q])}</div>` : st.tm ? teams(S, st.tm) : '';
+  if (st.k === 'fight') { if (mine.length) Sfx.turn(); return duelAsk(S, st, hum, mine); }
+  Sfx.turn(); if (st.g === 'trep') return realSheet(S, st); if (mine.length > 1 && st.k === 'group') return together(S, st, mine);
+  const inp = A.room.inp.v === S.v ? A.room.inp.x : {}, p = mine.find(q => inp[q] === undefined), clock = A.mode === 'net' ? '<div class="clock"><i style="width:100%"></i></div><p class="tmr"></p>' : '', head = st.tm ? teams(S, st.tm) : '';
   if (!hum.length) return;
-  if (p === undefined) return sheet(`${head}<h2>${st.k === 'fight' ? GAME[st.g][0] : qTitle(S, st)}</h2><p class="sub">${st.k === 'fight' && !mine.length ? 'ふたりが、読み合っています。' : '答えがそろうのを待っています。'}</p><div class="wait" id="wait"></div>${clock}`, 'step'), waiting();
+  if (p === undefined) return sheet(`${head}<h2>${qTitle(S, st)}</h2><p class="sub">答えがそろうのを待っています。</p><div class="wait" id="wait"></div>${clock}`, 'step'), waiting();
   let h = '';
   const nums = (n, f) => `<div class="nums dela">${[...Array(n)].map((_, i) => `<button data-a="ans" data-x="${i + 1}">${i + 1}</button>`).join('')}</div>`;
   if (st.k === 'clap') h = `<h2>${esc(nameOf(st.p))}に、拍手を送る</h2><p>「${esc(D.talk[st.e])}」</p><div class="opts">${[['パチ', 1], ['パチパチ', 2], ['パチパチパチ', 3]].map(([t, x]) => opt({ a: 'ans', x, b: t })).join('')}</div>`;
   else if (st.k === 'draft') h = (mine.length > 1 ? `<div class="hd2" style="display:flex;align-items:center;gap:8px">${ava(S.ps[p])}<b>${esc(S.ps[p].nm)}の番</b></div>` : '') + `<h2>特技を1つ選ぶ</h2><p class="sub">自分の番に、何番かに1回使える。最後まで変わらない。</p><div class="opts">${st.o[p].map((id, i) => opt({ a: 'ans', x: i, b: D.skills[id].n, s: cardText(S, p, id), ic: skIcon(id), r: `<small>${D.skills[id].c}番に</small>1回` })).join('')}</div>`;
-  else if (st.k === 'fight') h = head + `<h2>${GAME[st.g][0]}</h2><p>${GAME[st.g][1]}</p>` + (st.g === 'hand' ? `<p><b>${p === st.p ? 'どんぐりを、どっちの手にかくす?' : `${esc(nameOf(st.p))}は、どっちの手にかくした?`}</b></p><div class="opts two">${opt({ a: 'ans', x: 0, b: '左手' })}${opt({ a: 'ans', x: 1, b: '右手' })}</div>` : st.g === 'num' ? `<button class="btn" data-a="ans" data-x="0">勝負する</button>` : st.g === 'rps' ? `<div class="opts tri">${['グー', 'チョキ', 'パー'].map((t, i) => `<button class="btn w" data-a="ans" data-x="${i}">${t}</button>`).join('')}</div>` : st.g === 'gap' ? nums(5) : '');
   else {
     const g = st.g; h = `<p class="sub"><b>${D.group[g].n}</b></p><h2>${qTitle(S, st)}</h2><p>${D.group[g].d}</p>`;
     if (st.tm) h = head + h + `<p><b>あなたは${TM[st.tm[p]][0]}チーム。負けると、1人 ${yen(st.b)}円を払う。</b></p>`;
-    if (g === 'trps') h += `<div class="opts tri">${['グー', 'チョキ', 'パー'].map((t, i) => `<button class="btn w" data-a="ans" data-x="${i}">${t}</button>`).join('')}</div><p class="sub">作戦を話し合ってもいい。相手チームにも聞こえるので、わざとうそをつくのも手。</p>`;
+    if (g === 'trps') h += PICK.rps() + `<p class="sub">作戦を話し合ってもいい。相手チームにも聞こえるので、わざとうそをつくのも手。</p>`;
     if (g === 'few') h += `<div class="opts two">${[1, 2].map(i => opt({ a: 'ans', x: i - 1, b: D.few[st.e][i] })).join('')}</div>`;
     if (g === 'same') h += `<div class="opts two">${[1, 2, 3, 4].map(i => opt({ a: 'ans', x: i - 1, b: D.same[st.e][i] })).join('')}</div>`;
     if (g === 'uniq') h += nums(st.b);
@@ -3787,10 +4191,10 @@ function ask() {
   const tap = st.g === 'tap' || st.g === 'ttap'; if (tap) h += `<button class="btn" data-a="tapgo">準備できた</button>`;
   sheet(h + clock, 'step');
 }
-const qTitle = (S, st) => st.k === 'clap' ? '採点中' : st.k === 'draft' ? 'みんなが特技を選んでいます' : st.g === 'race' ? '1着はどれ?' : st.g === 'bridge' ? '橋が落ちる前に、降りられる?' : st.k === 'fight' ? esc(nameOf(st.p)) + ' 対 ' + esc(nameOf(st.q)) : st.g === 'few' ? esc(D.few[st.e][0]) : st.g === 'same' ? esc(D.same[st.e][0]) : st.g === 'who' ? esc(D.who[st.e]) + 'な人は?' : st.g === 'uniq' ? '1〜' + st.b + 'から1つ選ぶ' : st.g === 'pot' ? 'いくら欲しい?' : st.g === 'bid' ? 'いくら出す?' : st.g === 'trps' ? 'チームの手を、多数決で決める' : '赤くなったら押す';
-/* 1台を囲んでいるとき: 実際にじゃんけんをして、勝ったほうを押す */
+const qTitle = (S, st) => st.k === 'clap' ? '採点中' : st.k === 'draft' ? 'みんなが特技を選んでいます' : st.g === 'race' ? '1着はどれ?' : st.g === 'bridge' ? '橋が落ちる前に、降りられる?' : st.g === 'few' ? esc(D.few[st.e][0]) : st.g === 'same' ? esc(D.same[st.e][0]) : st.g === 'who' ? esc(D.who[st.e]) + 'な人は?' : st.g === 'uniq' ? '1〜' + st.b + 'から1つ選ぶ' : st.g === 'pot' ? 'いくら欲しい?' : st.g === 'bid' ? 'いくら出す?' : st.g === 'trps' ? 'チームの手を、多数決で決める' : '赤くなったら押す';
+/* 1台を囲んでいるとき: チームの代表が実際にじゃんけんをして、勝ったほうを押す */
 function realSheet(S, st) {
-  const t = st.g === 'trep', w = t ? teams(S, st.tm) : ''; sheet((t ? `<p class="sub"><b>${D.group.trep.n}</b></p>` : '') + `<h2>${t ? '代表どうしで、じゃんけん' : esc(nameOf(st.p)) + ' 対 ' + esc(nameOf(st.q))}</h2><p>${t ? 'チームから1人ずつ代表を出して、「せーの」でじゃんけんをする。負けたチームは、1人 ' + yen(st.b) + '円を払う。' : 'スマホを置いて、ふたりでじゃんけん。賭け金は ' + yen(st.s) + '円。'}</p>${w}<p><b>勝ったほうを押す</b></p>` + (t ? `<div class="opts two">${opt({ a: 'realw', x: 0, b: '赤チームの勝ち' })}${opt({ a: 'realw', x: 1, b: '白チームの勝ち' })}</div>` : people([st.p, st.q], 'realw')), 'step');
+  sheet(`<p class="sub"><b>${D.group.trep.n}</b></p><h2>代表どうしで、じゃんけん</h2><p>チームから1人ずつ代表を出して、「せーの」でじゃんけんをする。負けたチームは、1人 ${yen(st.b)}円を払う。</p>${teams(S, st.tm)}<p><b>勝ったほうを押す</b></p><div class="opts two">${opt({ a: 'realw', x: 0, b: '赤チームの勝ち' })}${opt({ a: 'realw', x: 1, b: '白チームの勝ち' })}</div>`, 'step');
 }
 function waiting() {                                                 // だれが答え終わったか
   const e = $('#wait'); if (!e || !A.V) return; const S = A.V, x = A.room.inp.v === S.v ? A.room.inp.x : {};
@@ -3860,7 +4264,7 @@ function help() {
   sheet(`<div class="help" style="display:grid;gap:9px"><h2>遊び方</h2><p>ルーレットを回して、ふもとの町から雪の山頂まで登ります。18歳で出発して、山頂に着くと80歳。<b>最後にいちばんお金を持っている人が勝ち</b>です。</p>
   <h3>自分の番にできること</h3><ul><li><b>ルーレットを回す</b>: 数字の上の絵が、その目で着くマス</li><li><b>カードを使う</b>: 1つの番に1枚。最初に2枚配られる。売店やカードのマスでふえる</li><li><b>拾い物を使う</b>: カードと同じように1回だけ使える。使わずに山頂まで持っていくと、鑑定でお金になる</li><li><b>特技を使う</b>: 始めに1つ選ぶ。何番かに1回使える</li><li><b>休む</b>: 進まずに、働くかカードを引く。2回まで(超長いだけは4回)</li></ul>
   <h3>先に進むと、いいこと</h3><ul><li>赤いふちのマスに一番乗りすると、旗が立つ。賞金がもらえて、守り神がつく。あとから来た人は、旗を立てた人に通行料を払う</li><li>1周するたびに、先頭の人は絶景ボーナスをもらう</li><li>山頂のお祝いは、早く着いた人ほど多い</li></ul>
-  <h3>勝負</h3><ul><li>同じマスに止まると、はち合わせの勝負になる(赤いふちのマスと出発を除く)</li><li>いどむ人が賭け金を決める。受ける人は、お金が足りれば「倍にする」を選べる</li><li>選ぶ時間は90秒。声に出して、相手の手を読もう</li><li>4人以上なら、「勝負」のマスから全員のチーム対決にもできる</li></ul>
+  <h3>勝負</h3><ul><li>同じマスに止まると、はち合わせの勝負になる(赤いふちのマスと出発を除く)</li><li>いどむ人が、3つの中から勝負のしかたを選んで、賭け金を決める。受ける人は、お金が足りれば「倍にする」を選べる</li><li>引き分けると、賭け金が上がって、もう1回。3回続いたら、決着のルーレットを回す</li><li>選ぶ時間は90秒。声に出して、相手の手を読もう</li><li>4人以上なら、「勝負」のマスから全員のチーム対決にもできる</li></ul>
   <h3>給料日と昇給</h3><ul><li>通り過ぎるたびに昇給のルーレットが回り、7以上で給料が上がる。ぴったり止まると、必ず上がる</li><li>借金があると、給料日ごとに1割の利子がつく</li></ul>
   <h3>賭け</h3><ul><li>賭けられるのは、持っているお金まで。お金がないとカジノでは遊べず、皿洗いで少しかせぐ</li><li>レースは、みんなの賭け金と応援のお金を、当てた人で分ける。走っている間に応援すると、その動物が勝ちやすくなる</li></ul>
   <h3>順番の流れ</h3><ul><li>赤いふちのマスでは、必ず止まる</li><li>1周するたびに、ニュースか、全員参加のゲームがある</li><li>半分の人が山頂に着くと日が暮れて、残りの人は3マス多く進む</li><li>山頂では、家を売り、拾い物を鑑定し、特別賞が決まる。逆転もある</li></ul>
@@ -3917,13 +4321,14 @@ const ACT = {
   peak(x) { const S = A.V, p = S.step.p; sheet(`<h2>${+x === 1 ? 'だれに声援を送る?' : 'だれに小石を落とす?'}</h2>${people(E.others(S, p).filter(q => !S.ps[q].goal), 'choose', +x)}<button class="btn w s" data-a="back">選び直す</button>`, 'step'); },
   back() { step(); },
   done(x) { lock(() => { closeSheet(); A.room.commit({ k: 'done', x: +x }); }); },
-  ans(x) { answer(+x); }, tapgo() { closeSheet(); tapStart(); },
+  ans(x) { answer(+x); }, tapgo() { tapGo(A.V); },
   tg(x) { const st = A.V.step, n = { few: 2, bridge: 2, same: 4, race: 6 }[st.g] || 5; A.tg[x] = st.g === 'uniq' ? A.tg[x] % n + 1 : (A.tg[x] + 1) % n; tgDraw(); Sfx.pop(); },
   tgok() { lock(S => { const g = S.step.g, x = { ...A.tg }; if (g === 'race') Object.keys(x).forEach(p => { x[p] = x[p] ? 20 + x[p] : 0; }); if (g === 'bridge') Object.keys(x).forEach(p => { x[p] = x[p] ? 2 : 0; }); closeSheet(); A.room.commit({ k: 'gather', x }); }); },
   race(x) { answer(10 * (A.lv || 1) + +x); }, lv(x, e) { A.lv = +x; $$('.stk button').forEach(b => b.classList.toggle('on', b === e)); Sfx.pop(); },
   jump(x) { Bridge.jump(+x); }, overview, book(x) { book(x); }, shut() { closeSheet(); }, tell(x) { toast('目が' + x, 1300); },
-  duq(x) { A.du.q = +x; duelSheet(A.V, A.V.step.p); Sfx.pop(); }, dus(x) { A.du.s = +x; duelSheet(A.V, A.V.step.p); Sfx.pop(); },
-  dugo() { lock(() => { const d = A.du; closeSheet(); A.room.commit({ k: 'choose', x: d.q, s: d.s }); }); }, duteam() { lock(() => { const d = A.du; closeSheet(); A.room.commit({ k: 'choose', x: -2, s: d.s }); }); },
+  duq(x) { A.du.q = +x; duelSheet(A.V, A.V.step.p); Sfx.pop(); }, dug(x) { A.du.g = x; duelSheet(A.V, A.V.step.p); Sfx.pop(); }, dus(x) { A.du.s = +x; duelSheet(A.V, A.V.step.p); Sfx.pop(); },
+  dugo() { lock(() => { const d = A.du; closeSheet(); A.room.commit({ k: 'choose', x: d.q, g: d.g, s: d.s }); }); }, duteam() { lock(() => { const d = A.du; closeSheet(); A.room.commit({ k: 'choose', x: -2, s: d.s }); }); },
+  pairgo() { pairGo(A.V); }, realt(x, e) { lock(S => { const st = S.step; closeSheet(); A.room.commit({ k: 'gather', x: { [st.p]: +x === st.p ? 1 + +e.dataset.q : 0, [st.q]: +x === st.q ? 1 + +e.dataset.q : 0 } }); }); },
   realw(x) { lock(S => { const st = S.step, v = +x; closeSheet(); A.room.commit({ k: 'gather', x: st.g === 'trep' ? Object.fromEntries(S.ps.map((_, p) => [p, v])) : { [st.p]: v === st.p ? 1 : 0, [st.q]: 0 } }); }); },
   cheer(x) { if (Race.cheer) Race.cheer(+x); }, rn(x) { const l = A.rn = A.rn || [], n = +x, i = l.indexOf(n); if (i >= 0) l.splice(i, 1); else if (l.length < 5) l.push(n); else return toast('選べるのは5個まで', 1300); l.sort((a, b) => a - b); casinoSheet(A.V, A.V.step.p, 'rou'); Sfx.pop(); },
   godinfo(x) { const S = A.V, P = S.ps[+x], g = P.god; if (!g) return; sheet(`<div class="row"><div><p class="sub">守り神</p><h2>${D.gods[g].n}</h2></div><div class="fix">${Art.icon(g, 84)}</div></div><p>${godText(S, +x, g)}。</p><p class="sub">「${D.gods[g].s}」 ${P.gt ? `この番のあと、あと${P.gt}番いっしょにいる。` : 'この番が終わると、山へ帰る。'}</p><button class="btn w" data-a="close">閉じる</button>`); },
